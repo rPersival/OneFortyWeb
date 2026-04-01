@@ -47,6 +47,29 @@ export class GameObject {
         return this.#height;
     }
 
+    get left() {
+        return this.#posX;
+    }
+
+    get right() {
+        return this.#posX + this.#width;
+    }
+
+    get top() {
+        return this.#posY;
+    }
+
+    get bottom() {
+        return this.#posY + this.#height;
+    }
+
+    intersects(other) {
+        return this.left < other.right &&
+            this.right > other.left &&
+            this.top < other.bottom &&
+            this.bottom > other.top;
+    }
+
     moveBy(dx, dy) {
         this.#posX += dx;
         this.#posY += dy;
@@ -61,5 +84,6 @@ export class GameObject {
 export const GAME_OBJECT_TYPE = {
     SOLID: 'solid',
     TRANSPARENT: 'transparent',
-    PLAYER: 'player'
+    PLAYER: 'player',
+    OBSTACLE: 'obstacle'
 }

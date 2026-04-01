@@ -12,18 +12,15 @@ export class Scene {
     constructor() {
         this.#background = new Background();
 
-        // todo: temp
-        // this.#objects.push({ color: 'red', posX: 100, posY: 200, width: 30, height: 30 })
-        // this.#objects.push({ color: 'blue', posX: 10, posY: 20, width: 40, height: 35 })
-        // this.#objects.push({ color: 'green', posX: 400, posY: 500, width: 100, height: 10 })
-        // this.#objects.push({ color: 'purple', posX: 100, posY: 40, width: 30, height: 30 })
-        this.#player = new Player(GAME_OBJECT_TYPE.PLAYER, 'black', 850, 390, 30, 30, 3000);
+        // todo: temp, refactor later
+        this.#player = new Player(GAME_OBJECT_TYPE.PLAYER, 'black', 850, 390, 30, 30, 300);
 
         this.#objects.push(this.#player);
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'red', 100, 200, 30, 30));
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'blue', 10, 20, 40, 35));
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 400, 500, 100, 10));
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'purple', 100, 40, 30, 30));
+        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.TRANSPARENT, 'orange', 1000, 500, 30, 30));
 
         this.#camera = new Camera(this.#player);
     }
@@ -47,7 +44,10 @@ export class Scene {
 
         if (moveX || moveY) {
             const len = Math.hypot(moveX, moveY);
-            this.#player.moveBy((moveX / len) * this.#player.speed * deltaTime, (moveY / len) * this.#player.speed * deltaTime);
+            const velocityX = (moveX / len) * this.#player.speed * deltaTime;
+            const velocityY = (moveY / len) * this.#player.speed * deltaTime;
+
+            this.#movePlayerWithCollisions(velocityX, velocityY);
         }
 
         this.#camera.moveTo(
@@ -70,5 +70,47 @@ export class Scene {
 
     get player() {
         return this.#player;
+    }
+
+    #movePlayerWithCollisions(moveX, moveY) {
+        // todo: this is VERY inefficient, refactor later
+
+        if (moveX !== 0) {
+            this.#player.moveBy(moveX, 0);
+
+            this.#testIntersection(moveX, 'x');
+        }
+
+        if (moveY !== 0) {
+            this.#player.moveBy(0, moveY);
+
+            this.#testIntersection(moveY, 'y');
+        }
+    }
+
+    #testIntersection(move, axis) {
+        for (const obj of this.#objects) {
+            if (obj === this.#player || obj.gameObjectType !== GAME_OBJECT_TYPE.SOLID) {
+                continue;
+            }
+
+            if (!this.#player.intersects(obj)) {
+                continue;
+            }
+
+            if (move > 0) {
+                if (axis === 'x') {
+                    this.#player.posX = obj.left - this.#player.width;
+                } else if (axis === 'y') {
+                    this.#player.posY = obj.top - this.#player.height;
+                }
+            } else {
+                if (axis === 'x') {
+                    this.#player.posX = obj.right;
+                } else if (axis === 'y') {
+                    this.#player.posY = obj.bottom;
+                }
+            }
+        }
     }
 }
