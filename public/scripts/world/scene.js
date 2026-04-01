@@ -18,19 +18,22 @@ export class Scene {
         this.#background = new Background();
 
         // todo: temp, refactor later
-        this.#player = new Player('black', 850, 390, 30, 30, 300);
+        this.#player = new Player('white', 850, 390, 30, 30, 300);
 
         this.#objects.push(this.#player);
-        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 0, 300, 1000, 100));
-        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 580, 200, 100, 100));
-        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 480, 100, 100, 200));
-        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 380, 200, 100, 100));
-        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'red', 100, 200, 30, 30));
-        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'blue', 10, 20, 40, 35));
-        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 400, 500, 100, 10));
-        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'purple', 100, 40, 30, 30));
-        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.TRANSPARENT, 'orange', 1000, 500, 30, 30));
-        this.#objects.push(new Obstacle(1180, 320, 80, 80));
+
+        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, '#0c6b3e', 0, 300, 10000, 3000));
+
+        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, '#0c6b3e', 580, 200, 101, 101));
+        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, '#0c6b3e', 480, 100, 101, 201));
+        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, '#0c6b3e', 380, 200, 101, 101));
+
+        this.#objects.push(new Obstacle(1180, 300, 240, 80));
+        // this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'red', 100, 200, 30, 30));
+        // this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'blue', 10, 20, 40, 35));
+        // this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 400, 500, 100, 10));
+        // this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'purple', 100, 40, 30, 30));
+        // this.#objects.push(new GameObject(GAME_OBJECT_TYPE.TRANSPARENT, 'orange', 1000, 500, 30, 30));
 
         this.#camera = new Camera(this.#player);
     }
