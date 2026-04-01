@@ -1,10 +1,15 @@
-export function getRgbFromHex(color) {
-    let hex = color.replace("#", "");
+const invisibleCanvasContext = document.createElement("canvas").getContext("2d");
+
+export function getRgb(color) {
+    invisibleCanvasContext.fillStyle = color;
+
+    const hex = invisibleCanvasContext.fillStyle;
+    const int = parseInt(hex.slice(1), 16);
 
     return {
-        r: parseInt(hex.substring(0, 2), 16),
-        g: parseInt(hex.substring(2, 4), 16),
-        b: parseInt(hex.substring(4, 6), 16)
+        r: (int >> 16) & 255,
+        g: (int >> 8) & 255,
+        b: int & 255
     };
 }
 
