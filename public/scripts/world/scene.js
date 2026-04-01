@@ -2,6 +2,7 @@ import {Camera} from "./camera.js";
 import {Background} from "./background.js";
 import {GAME_OBJECT_TYPE, GameObject} from "../game/gameObject.js";
 import {Player} from "../game/player.js";
+import {Obstacle} from "../game/obstacle.js";
 
 export class Scene {
     #camera;
@@ -13,7 +14,7 @@ export class Scene {
         this.#background = new Background();
 
         // todo: temp, refactor later
-        this.#player = new Player(GAME_OBJECT_TYPE.PLAYER, 'black', 850, 390, 30, 30, 300);
+        this.#player = new Player('black', 850, 390, 30, 30, 300);
 
         this.#objects.push(this.#player);
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'red', 100, 200, 30, 30));
@@ -21,6 +22,7 @@ export class Scene {
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 400, 500, 100, 10));
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'purple', 100, 40, 30, 30));
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.TRANSPARENT, 'orange', 1000, 500, 30, 30));
+        this.#objects.push(new Obstacle(1180, 320, 80, 80));
 
         this.#camera = new Camera(this.#player);
     }

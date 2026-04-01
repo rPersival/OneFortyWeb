@@ -81,6 +81,8 @@ export class GameObject {
     }
 }
 
+// todo: maybe use inheritance instead for all types
+//  or make all game object either solid or transparent
 export const GAME_OBJECT_TYPE = {
     SOLID: 'solid',
     TRANSPARENT: 'transparent',
