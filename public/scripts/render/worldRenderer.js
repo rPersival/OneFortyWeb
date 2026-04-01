@@ -90,14 +90,19 @@ export class WorldRenderer {
     drawPlayer(scene) {
         const player = scene.player;
         const playerAnchor = this.#getPlayerAnchor(player);
-
+        const collisionState = player.collisionState;
         this.#draw((ctx) => {
-            if (player.touching) {
-                this.drawRect(ctx, player.color, playerAnchor.x, playerAnchor.y, player.width, player.height);
+            if (!collisionState.hitSide && !collisionState.hitBottom) {
+                this.drawTriangle(ctx, player.color, playerAnchor.x, playerAnchor.y, player.width, player.height);
                 return;
             }
 
-            this.drawTriangle(ctx, player.color, playerAnchor.x, playerAnchor.y, player.width, player.height);
+            if (player.moving && !collisionState.hitSide) {
+                this.drawCircle(ctx, player.color, playerAnchor.x, playerAnchor.y, player.width, player.height);
+                return;
+            }
+
+            this.drawRect(ctx, player.color, playerAnchor.x, playerAnchor.y, player.width, player.height);
         });
     }
 
@@ -140,6 +145,13 @@ export class WorldRenderer {
         ctx.lineTo(posX + width, posY + height);
         ctx.lineTo(posX, posY + height);
         ctx.closePath();
+        ctx.fill();
+    }
+
+    drawCircle(ctx, color, posX, posY, width, height) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(posX + width / 2, posY + height / 2, Math.min(width, height) / 2, 0, Math.PI * 2);
         ctx.fill();
     }
 
