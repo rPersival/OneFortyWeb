@@ -18,6 +18,7 @@ export class WorldRenderer {
         this.drawPlayer(scene);
     }
 
+    // todo: nudge values for the parallax
     drawBackground(scene) {
         this.#drawBackgroundLayer(scene, 0, 3, 1);
         this.#drawBackgroundLayer(scene, 1, 2, 2);
@@ -47,7 +48,7 @@ export class WorldRenderer {
 
         this.#draw((ctx) => {
             const parallaxX = Math.round((playerAnchor.centerX - camera.x) / parallax);
-            const parallaxY = Math.round((playerAnchor.centerY - camera.y) / parallax);
+            const parallaxY = Math.round((playerAnchor.centerY - camera.y) / (parallax * 3));
             ctx.translate(parallaxX, parallaxY);
 
             const dr = 13;
@@ -56,7 +57,7 @@ export class WorldRenderer {
 
             const color = rgbToHex(offsetRgb(getRgbFromHex(background.color), dr * colorMultiplier, dg * colorMultiplier, db * colorMultiplier));
 
-            let currentPos = -layers.segmentWidth * 3;
+            let currentPos = -layers.segmentWidth * 300;
             const drawWidth = layers.segmentWidth + 1;
 
             for (let i = 0; i < currentLayer.length; i++) {
