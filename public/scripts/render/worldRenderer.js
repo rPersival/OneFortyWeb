@@ -1,6 +1,6 @@
 import {Canvas} from "./canvas.js";
 import {offsetRgb} from "../util/mathUtil.js";
-import {getRgbFromHex, rgbToHex} from "../util/stringUtil.js";
+import {getRgb, rgbToHex} from "../util/stringUtil.js";
 import {GAME_OBJECT_TYPE} from "../game/gameObject.js";
 
 export class WorldRenderer {
@@ -55,7 +55,7 @@ export class WorldRenderer {
             const dg = 22;
             const db = 13;
 
-            const color = rgbToHex(offsetRgb(getRgbFromHex(background.color), dr * colorMultiplier, dg * colorMultiplier, db * colorMultiplier));
+            const color = rgbToHex(offsetRgb(getRgb(background.color), dr * colorMultiplier, dg * colorMultiplier, db * colorMultiplier));
 
             let currentPos = -layers.segmentWidth * 300;
             const drawWidth = layers.segmentWidth + 1;
