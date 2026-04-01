@@ -3,6 +3,7 @@ import {GAME_OBJECT_TYPE, GameObject} from "./gameObject.js";
 export class Player extends GameObject {
     #speed;
     #velocityY = 0;
+    #moving = false;
     #collisionState = {
         hitSide: false,
         hitBottom: false,
@@ -30,6 +31,10 @@ export class Player extends GameObject {
         this.#collisionState.hitBottom = value;
     }
 
+    set moving(value) {
+        this.#moving = value;
+    }
+
     get velocityY() {
         return this.#velocityY;
     }
@@ -38,7 +43,11 @@ export class Player extends GameObject {
         return this.#collisionState.hitBottom;
     }
 
-    get touching() {
-        return this.#collisionState.hitSide || this.#collisionState.hitTop || this.#collisionState.hitBottom;
+    get collisionState() {
+        return this.#collisionState;
+    }
+
+    get moving() {
+        return this.#moving;
     }
 }

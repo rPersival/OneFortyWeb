@@ -43,6 +43,7 @@ export class Scene {
         if (input.isDown("ArrowRight") || input.isDown("KeyD")) {
             moveX += 1;
         }
+        this.#player.moving = moveX !== 0;
 
         const jumpDown = input.isDown("ArrowUp") || input.isDown("KeyW") || input.isDown("Space");
         if (jumpDown && !this.#jumpHeld && this.#player.grounded) {
