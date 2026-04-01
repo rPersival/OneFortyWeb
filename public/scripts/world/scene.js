@@ -17,7 +17,7 @@ export class Scene {
         // this.#objects.push({ color: 'blue', posX: 10, posY: 20, width: 40, height: 35 })
         // this.#objects.push({ color: 'green', posX: 400, posY: 500, width: 100, height: 10 })
         // this.#objects.push({ color: 'purple', posX: 100, posY: 40, width: 30, height: 30 })
-        this.#player = new Player(GAME_OBJECT_TYPE.PLAYER, 'black', 500, 500, 30, 30);
+        this.#player = new Player(GAME_OBJECT_TYPE.PLAYER, 'black', 850, 390, 30, 30, 3000);
 
         this.#objects.push(this.#player);
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'red', 100, 200, 30, 30));
@@ -25,7 +25,7 @@ export class Scene {
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 400, 500, 100, 10));
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'purple', 100, 40, 30, 30));
 
-        this.#camera = new Camera(this.#player, 0);
+        this.#camera = new Camera(this.#player);
     }
 
     updatePlayer(deltaTime, input) {
@@ -47,8 +47,7 @@ export class Scene {
 
         if (moveX || moveY) {
             const len = Math.hypot(moveX, moveY);
-            const speed = 180;
-            this.#player.moveBy((moveX / len) * speed * deltaTime, (moveY / len) * speed * deltaTime);
+            this.#player.moveBy((moveX / len) * this.#player.speed * deltaTime, (moveY / len) * this.#player.speed * deltaTime);
         }
 
         this.#camera.moveTo(

@@ -16,7 +16,7 @@ export class Background {
         }
 
         const segmentWidth = 48;
-        const segmentCount = Math.ceil(canvasWidth / segmentWidth) + 80;
+        const segmentCount = Math.ceil(canvasWidth / segmentWidth) + 800;
 
         this.#size = {width: canvasWidth, height: canvasHeight};
         this.#layers = {
