@@ -5,10 +5,15 @@ import {GAME_OBJECT_TYPE} from "../game/gameObject.js";
 
 export class WorldRenderer {
     #canvas;
+    #noiseCanvas;
+    #noiseContext;
 
     constructor() {
         this.#canvas = new Canvas();
         this.#canvas.mount();
+        // todo: think of a better solution. maybe link it to the original canvas class?
+        this.#noiseCanvas = document.createElement("canvas");
+        this.#noiseContext = this.#noiseCanvas.getContext("2d", {willReadFrequently: true});
     }
 
     draw(scene) {
@@ -100,11 +105,22 @@ export class WorldRenderer {
             // ctx.scale(camera.zoom, camera.zoom);
 
             for (const obj of scene.objects) {
-                if (obj.gameObjectType !== GAME_OBJECT_TYPE.PLAYER)
-                this.drawRect(ctx, obj.color, obj.posX, obj.posY, obj.width, obj.height);
-                // this.generateWhiteNoise(ctx, obj.posX, obj.posY, obj.width, obj.height);
+                if (obj.gameObjectType === GAME_OBJECT_TYPE.PLAYER) {
+                    continue;
+                }
+
+                this.drawObject(ctx, obj);
             }
         });
+    }
+
+    drawObject(ctx, obj) {
+        if (obj.gameObjectType === GAME_OBJECT_TYPE.OBSTACLE) {
+            this.drawNoiseRect(ctx, obj);
+            return;
+        }
+
+        this.drawRect(ctx, obj.color, obj.posX, obj.posY, obj.width, obj.height);
     }
 
     drawRect(ctx, color, posX, posY, width, height) {
@@ -112,20 +128,25 @@ export class WorldRenderer {
         ctx.fillRect(posX, posY, width, height);
     }
 
-    generateWhiteNoise(ctx, posX, posY, width, height) {
-        const imageData = ctx.createImageData(width, height);
+    drawNoiseRect(ctx, obj) {
+        const imageData = this.#noiseContext.createImageData(obj.width, obj.height);
         const byteData = imageData.data;
 
-        for (let i = 0; i < byteData.length; i += 4) {
-            const value = Math.random() * 255;
+        const { r, g, b } = getRgb(obj.color);
 
-            byteData[i] = value      // R
-            byteData[i + 1] = value; // G
-            byteData[i + 2] = value; // B
-            byteData[i + 3] = 255;   // A
+        for (let i = 0; i < byteData.length; i += 4) {
+            const brightness = Math.random();
+
+            byteData[i] = Math.round(r * brightness);
+            byteData[i + 1] = Math.round(g * brightness);
+            byteData[i + 2] = Math.round(b * brightness);
+            byteData[i + 3] = 255;
         }
 
-        ctx.putImageData(imageData, posX, posY);
+        this.#noiseCanvas.width = obj.width;
+        this.#noiseCanvas.height = obj.height;
+        this.#noiseContext.putImageData(imageData, 0, 0);
+        ctx.drawImage(this.#noiseCanvas, obj.posX, obj.posY, obj.width, obj.height);
     }
 
     clear(color = "#000000") {
