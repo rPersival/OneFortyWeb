@@ -1,6 +1,6 @@
 export class Input {
     #pressed = new Set();
-    #movementCodes = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyW", "KeyA", "KeyS", "KeyD"]);
+    #movementCodes = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyW", "KeyA", "KeyS", "KeyD", "Space"]);
 
     attach() {
         window.addEventListener("keydown", this.#onKeyDown);

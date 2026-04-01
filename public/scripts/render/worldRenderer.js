@@ -92,7 +92,12 @@ export class WorldRenderer {
         const playerAnchor = this.#getPlayerAnchor(player);
 
         this.#draw((ctx) => {
-            this.drawRect(ctx, player.color, playerAnchor.x, playerAnchor.y, player.width, player.height);
+            if (player.touching) {
+                this.drawRect(ctx, player.color, playerAnchor.x, playerAnchor.y, player.width, player.height);
+                return;
+            }
+
+            this.drawTriangle(ctx, player.color, playerAnchor.x, playerAnchor.y, player.width, player.height);
         });
     }
 
@@ -126,6 +131,16 @@ export class WorldRenderer {
     drawRect(ctx, color, posX, posY, width, height) {
         ctx.fillStyle = color;
         ctx.fillRect(posX, posY, width, height);
+    }
+
+    drawTriangle(ctx, color, posX, posY, width, height) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(posX + width / 2, posY);
+        ctx.lineTo(posX + width, posY + height);
+        ctx.lineTo(posX, posY + height);
+        ctx.closePath();
+        ctx.fill();
     }
 
     drawNoiseRect(ctx, obj) {

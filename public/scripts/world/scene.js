@@ -5,10 +5,14 @@ import {Player} from "../game/player.js";
 import {Obstacle} from "../game/obstacle.js";
 
 export class Scene {
+    static GRAVITY = 1400;
+    static JUMP_SPEED = 620;
+
     #camera;
     #objects = [];
     #background;
     #player;
+    #jumpHeld = false;
 
     constructor() {
         this.#background = new Background();
@@ -17,6 +21,10 @@ export class Scene {
         this.#player = new Player('black', 850, 390, 30, 30, 300);
 
         this.#objects.push(this.#player);
+        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 0, 300, 1000, 100));
+        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 580, 200, 100, 100));
+        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 480, 100, 100, 200));
+        this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 380, 200, 100, 100));
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'red', 100, 200, 30, 30));
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'blue', 10, 20, 40, 35));
         this.#objects.push(new GameObject(GAME_OBJECT_TYPE.SOLID, 'green', 400, 500, 100, 10));
@@ -29,14 +37,6 @@ export class Scene {
 
     updatePlayer(deltaTime, input) {
         let moveX = 0;
-        let moveY = 0;
-
-        if (input.isDown("ArrowUp") || input.isDown("KeyW")) {
-            moveY -= 1;
-        }
-        if (input.isDown("ArrowDown") || input.isDown("KeyS")) {
-            moveY += 1;
-        }
         if (input.isDown("ArrowLeft") || input.isDown("KeyA")) {
             moveX -= 1;
         }
@@ -44,13 +44,22 @@ export class Scene {
             moveX += 1;
         }
 
-        if (moveX || moveY) {
-            const len = Math.hypot(moveX, moveY);
-            const velocityX = (moveX / len) * this.#player.speed * deltaTime;
-            const velocityY = (moveY / len) * this.#player.speed * deltaTime;
-
-            this.#movePlayerWithCollisions(velocityX, velocityY);
+        const jumpDown = input.isDown("ArrowUp") || input.isDown("KeyW") || input.isDown("Space");
+        if (jumpDown && !this.#jumpHeld && this.#player.grounded) {
+            this.#player.velocityY = -Scene.JUMP_SPEED;
+            this.#player.grounded = false;
         }
+        this.#jumpHeld = jumpDown;
+
+        const velocityX = moveX * this.#player.speed * deltaTime;
+        this.#player.velocityY += Scene.GRAVITY * deltaTime;
+        const velocityY = this.#player.velocityY * deltaTime;
+
+        const collisionState = this.#movePlayerWithCollisions(velocityX, velocityY);
+        if (collisionState.hitBottom || collisionState.hitTop) {
+            this.#player.velocityY = 0;
+        }
+        this.#player.collisionState = collisionState;
 
         this.#camera.moveTo(
             this.#player.posX + this.#player.width / 2,
@@ -76,23 +85,30 @@ export class Scene {
 
     #movePlayerWithCollisions(moveX, moveY) {
         // todo: this is VERY inefficient, refactor later
+        const collisionState = {
+            hitSide: false,
+            hitBottom: false,
+            hitTop: false,
+        };
 
         if (moveX !== 0) {
             this.#player.moveBy(moveX, 0);
 
-            this.#testIntersection(moveX, 'x');
+            this.#testIntersection(moveX, 'x', collisionState);
         }
 
         if (moveY !== 0) {
             this.#player.moveBy(0, moveY);
 
-            this.#testIntersection(moveY, 'y');
+            this.#testIntersection(moveY, 'y', collisionState);
         }
+
+        return collisionState;
     }
 
-    #testIntersection(move, axis) {
+    #testIntersection(move, axis, collisionState) {
         for (const obj of this.#objects) {
-            if (obj === this.#player || obj.gameObjectType !== GAME_OBJECT_TYPE.SOLID) {
+            if (obj === this.#player || !this.#isSolid(obj)) {
                 continue;
             }
 
@@ -103,16 +119,24 @@ export class Scene {
             if (move > 0) {
                 if (axis === 'x') {
                     this.#player.posX = obj.left - this.#player.width;
+                    collisionState.hitSide = true;
                 } else if (axis === 'y') {
                     this.#player.posY = obj.top - this.#player.height;
+                    collisionState.hitBottom = true;
                 }
             } else {
                 if (axis === 'x') {
                     this.#player.posX = obj.right;
+                    collisionState.hitSide = true;
                 } else if (axis === 'y') {
                     this.#player.posY = obj.bottom;
+                    collisionState.hitTop = true;
                 }
             }
         }
+    }
+
+    #isSolid(obj) {
+        return obj.gameObjectType === GAME_OBJECT_TYPE.SOLID || obj.gameObjectType === GAME_OBJECT_TYPE.OBSTACLE;
     }
 }
