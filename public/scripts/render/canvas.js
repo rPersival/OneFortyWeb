@@ -4,8 +4,9 @@ export class Canvas {
     #logicalWidth;
     #logicalHeight;
     #devicePixelRatio;
+    #onResize;
 
-    constructor(color = "#000000") {
+    constructor(color = "#000000", onResize = () => this.resize()) {
         this.#element = document.createElement("canvas");
         this.#context = this.#element.getContext("2d");
         this.#logicalWidth = 0;
@@ -13,6 +14,8 @@ export class Canvas {
         this.#devicePixelRatio = window.devicePixelRatio || 1;
         this.#element.style.cssText =
             "position:fixed; inset:0; width:100%; height:100%; background:" + color + "; display:block;";
+
+        this.#onResize = onResize;
     }
 
     mount(parent = document.body) {
@@ -20,7 +23,14 @@ export class Canvas {
             parent.insertBefore(this.#element, parent.firstChild);
         }
         this.resize();
-        window.addEventListener("resize", () => this.resize());
+        window.addEventListener("resize", this.#onResize);
+    }
+
+    unmount() {
+        window.removeEventListener("resize", this.#onResize);
+        if (this.#element.isConnected) {
+            this.#element.remove();
+        }
     }
 
     resize() {

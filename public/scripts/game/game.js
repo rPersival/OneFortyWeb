@@ -1,17 +1,19 @@
-import {Scene} from "../world/scene.js";
 import {WorldRenderer} from "../render/worldRenderer.js";
-import {Input} from "./input.js";
+import {Input} from "../input/input.js";
+import {SceneFactory} from "../world/sceneFactory.js";
+import {BackgroundFactory} from "../world/background/backgroundFactory.js";
+import {WorldRuntime} from "../world/worldRuntime.js";
 
 export class Game {
-    #scene;
+    #worldRuntime;
     #worldRenderer;
     #input;
     #lastFrameTime = 0;
     #frameId = null;
 
     start() {
-        this.#scene = new Scene();
-        this.#scene.background.color = "#836193";
+        this.#lastFrameTime = 0;
+        this.#worldRuntime = new WorldRuntime(SceneFactory.createTestScene(BackgroundFactory.getLevelTwo()));
         this.#worldRenderer = new WorldRenderer();
         this.#input = new Input();
 
@@ -24,17 +26,20 @@ export class Game {
             cancelAnimationFrame(this.#frameId);
             this.#frameId = null;
         }
+        this.#lastFrameTime = 0;
         if (this.#input) {
             this.#input.detach();
         }
+
+        this.#worldRenderer.destroy();
     }
 
     #onRenderFrame(time) {
         const deltaSeconds = this.#lastFrameTime === 0 ? 0 : Math.min((time - this.#lastFrameTime) / 1000, 0.05);
         this.#lastFrameTime = time;
 
-        this.#scene.updatePlayer(deltaSeconds, this.#input);
-        this.#worldRenderer.draw(this.#scene);
+        this.#worldRuntime.updatePlayer(deltaSeconds, this.#input);
+        this.#worldRenderer.draw(this.#worldRuntime.scene);
         this.#frameId = requestAnimationFrame((nextTime) => this.#onRenderFrame(nextTime));
     }
 }

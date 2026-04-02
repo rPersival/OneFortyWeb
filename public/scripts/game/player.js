@@ -1,4 +1,4 @@
-import {GAME_OBJECT_TYPE, GameObject} from "./gameObject.js";
+import {COLLISION_TYPE, GameObject} from "./gameObject.js";
 
 export class Player extends GameObject {
     #speed;
@@ -10,8 +10,8 @@ export class Player extends GameObject {
         hitTop: false,
     };
 
-    constructor(color, posX, posY, width, height, speed) {
-        super(GAME_OBJECT_TYPE.PLAYER, color, posX, posY, width, height);
+    constructor(posX, posY, width, height, speed) {
+        super(COLLISION_TYPE.SOLID, posX, posY, width, height);
         this.#speed = speed;
     }
 
@@ -50,4 +50,22 @@ export class Player extends GameObject {
     get moving() {
         return this.#moving;
     }
+
+    getRenderShape() {
+        if (!this.#collisionState.hitSide && !this.#collisionState.hitBottom) {
+            return RENDER_SHAPE.IN_AIR;
+        }
+
+        if (this.#moving && !this.#collisionState.hitSide) {
+            return RENDER_SHAPE.MOVING;
+        }
+
+        return RENDER_SHAPE.STILL;
+    }
+}
+
+export const RENDER_SHAPE = {
+    MOVING: 'circle',
+    STILL: 'square',
+    IN_AIR: 'triangle'
 }

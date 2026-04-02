@@ -5,7 +5,7 @@ var message = 'CSC-317 node/express app \n'
 
 var express = require('express');
 var app = express();
-var port = 3001;
+var port = 4000;
 
 var path = require('path');
 var StaticDirectory = path.join(__dirname, 'public');
