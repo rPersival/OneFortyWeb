@@ -8,12 +8,12 @@ export class Coordinates {
         this.#y = y;
     }
 
-    static translate(canvasX, canvasY) {
+    static fromCanvas(canvasX, canvasY) {
         // todo: implement
         return new Coordinates(canvasX, canvasY);
     }
 
-    getCanvasPos() {
+    toCanvas() {
         return { x: this.#x, y: this.#y };
     }
 }
