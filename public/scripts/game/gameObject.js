@@ -1,14 +1,12 @@
 export class GameObject {
     #gameObjectType;
-    #color;
     #posX;
     #posY;
     #width;
     #height;
 
-    constructor(gameObjectType, color, posX, posY, width, height) {
+    constructor(gameObjectType, posX, posY, width, height) {
         this.#gameObjectType = gameObjectType;
-        this.#color = color;
         this.#posX = posX;
         this.#posY = posY;
         this.#width = width;
@@ -25,10 +23,6 @@ export class GameObject {
 
     get gameObjectType() {
         return this.#gameObjectType;
-    }
-
-    get color() {
-        return this.#color;
     }
 
     get posX() {
@@ -81,11 +75,7 @@ export class GameObject {
     }
 }
 
-// todo: maybe use inheritance instead for all types
-//  or make all game object either solid or transparent
-export const GAME_OBJECT_TYPE = {
+export const COLLISION_TYPE = {
     SOLID: 'solid',
     TRANSPARENT: 'transparent',
-    PLAYER: 'player',
-    OBSTACLE: 'obstacle'
 }
