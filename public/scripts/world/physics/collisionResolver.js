@@ -19,30 +19,38 @@ export class CollisionResolver {
             hitSide: false,
             hitBottom: false,
             hitTop: false,
+            events: [],
         };
+        const touchedObjects = new Set();
 
         if (moveX !== 0) {
             gameObject.moveBy(moveX, 0);
 
-            this.#testIntersection(moveX, 'x', collisionState, gameObject);
+            this.#testIntersection(moveX, 'x', collisionState, gameObject, touchedObjects);
         }
 
         if (moveY !== 0) {
             gameObject.moveBy(0, moveY);
 
-            this.#testIntersection(moveY, 'y', collisionState, gameObject);
+            this.#testIntersection(moveY, 'y', collisionState, gameObject, touchedObjects);
         }
 
         return collisionState;
     }
 
-    #testIntersection(move, axis, collisionState, gameObject) {
+    #testIntersection(move, axis, collisionState, gameObject, touchedObjects) {
         for (const intersectedObject of this.#scene.objects) {
-            if (intersectedObject === gameObject || !this.#isSolid(intersectedObject)) {
+            if (intersectedObject === gameObject) {
                 continue;
             }
 
             if (!gameObject.intersects(intersectedObject)) {
+                continue;
+            }
+
+            this.#collectTouchEvent(collisionState, intersectedObject, touchedObjects);
+
+            if (!this.#isSolid(intersectedObject)) {
                 continue;
             }
 
@@ -68,5 +76,18 @@ export class CollisionResolver {
 
     #isSolid(obj) {
         return obj.collisionType === COLLISION_TYPE.SOLID;
+    }
+
+    #collectTouchEvent(collisionState, intersectedObject, touchedObjects) {
+        if (touchedObjects.has(intersectedObject)) {
+            return;
+        }
+
+        touchedObjects.add(intersectedObject);
+
+        const event = intersectedObject.onPlayerTouch();
+        if (event) {
+            collisionState.events.push(event);
+        }
     }
 }

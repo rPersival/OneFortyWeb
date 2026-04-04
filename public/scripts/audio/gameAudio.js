@@ -57,6 +57,22 @@ export class GameAudio {
         });
     }
 
+    playKeyPickupSound() {
+        void this.#audioBus.playOneShot("keyPickup", {
+            bus: GameAudio.SFX_BUS,
+            gain: 0.2,
+            fadeOut: 0.05,
+        });
+    }
+
+    playFadingBlockSound() {
+        void this.#audioBus.playOneShot("fadingBlock", {
+            bus: GameAudio.SFX_BUS,
+            gain: 0.2,
+            fadeOut: 0.05,
+        });
+    }
+
     stopMoveSound(grounded = false) {
         this.#audioBus.stopLoop(GameAudio.RUN_LOOP_KEY, {fadeOut: GameAudio.MOVE_FADE_SECONDS});
 

@@ -2,6 +2,8 @@ import {Player, RENDER_SHAPE} from "../game/entities/player.js";
 import {Obstacle} from "../game/entities/obstacle.js";
 import {CanvasDrawer} from "./canvasDrawer.js";
 import {Key} from "../game/entities/key.js";
+import {FadingBlock} from "../game/entities/fadingBlock.js";
+import {getRgb, rgbToHex} from "../util/stringUtil.js";
 
 export class WorldRenderer {
     #canvasDrawer;
@@ -91,16 +93,42 @@ export class WorldRenderer {
 
     drawWorldObject(drawer, obj, sceneBackground) {
         // todo: it will probably keep growing, consider a more sophisticated solution
+        if (obj instanceof Key && obj.collected) {
+            // technically it does not remove the object from the list and it's bad
+            return;
+        }
 
         if (obj instanceof Obstacle) {
             drawer.drawNoiseRect("#FFFFFF", obj.posX, obj.posY, obj.width, obj.height);
             return;
-        } else if (obj instanceof Key) {
+        }
+
+        if (obj instanceof Key) {
             // todo: magic numbers. consider doing something w it
             // player color is intended
             drawer.drawCircle(sceneBackground.playerColor, obj.posX, obj.posY, obj.radius);
             let offset = 3;
             drawer.drawSplitCircle(obj.posX + offset, obj.posY + offset, obj.radius - offset, obj.colorTop, obj.colorBottom);
+            return;
+        }
+
+        if (obj instanceof FadingBlock && obj.fading) {
+            let fadingProgress = obj.fadingProgress;
+            let rgbColor = getRgb(sceneBackground.platformColor);
+
+            const inverted = {
+                r: 255 - rgbColor.r,
+                g: 255 - rgbColor.g,
+                b: 255 - rgbColor.b
+            };
+
+            const result = {
+                r: Math.round(rgbColor.r + (inverted.r - rgbColor.r) * fadingProgress),
+                g: Math.round(rgbColor.g + (inverted.g - rgbColor.g) * fadingProgress),
+                b: Math.round(rgbColor.b + (inverted.b - rgbColor.b) * fadingProgress)
+            };
+
+            drawer.drawRect(rgbToHex(result), obj.posX, obj.posY, obj.width, obj.height);
             return;
         }
 

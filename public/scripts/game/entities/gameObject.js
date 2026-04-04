@@ -73,6 +73,13 @@ export class GameObject {
         this.#posX = x;
         this.#posY = y;
     }
+
+    onPlayerTouch() {
+        return null;
+    }
+
+    update(deltaTime) {
+    }
 }
 
 export const COLLISION_TYPE = {
