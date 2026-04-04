@@ -2,6 +2,7 @@ import {CollisionResolver} from "./physics/collisionResolver.js";
 import {PhysicsHandler} from "./physics/physicsHandler.js";
 import {FrameEventQueue} from "../game/events/frameEventQueue.js";
 import {GAME_EVENT_TYPE, GameEvent} from "../game/events/gameEvent.js";
+import {FadingBlock} from "../game/entities/fadingBlock.js";
 
 export class WorldRuntime {
     #currentScene;
@@ -31,6 +32,7 @@ export class WorldRuntime {
         this.#calculatePlayerPhysics(player, input, deltaTime);
         this.#pushPlayerSoundEvents(player, wasGrounded, wasMoving);
         this.#updateSceneObjects(deltaTime);
+        this.#pushPlayerDeathEvents(player);
         this.#moveCamera(player);
     }
 
@@ -71,6 +73,19 @@ export class WorldRuntime {
 
         if (wasRunningOnGround && !runningOnGround) {
             this.#frameEvents.push(new GameEvent(GAME_EVENT_TYPE.PLAYER_MOVE_STOP, { grounded }));
+        }
+    }
+
+    #pushPlayerDeathEvents(player) {
+        for (const obj of this.#currentScene.objects) {
+            if (!(obj instanceof FadingBlock)) {
+                continue;
+            }
+
+            if (player.intersects(obj)) {
+                this.#frameEvents.push(new GameEvent(GAME_EVENT_TYPE.PLAYER_DIED, {block: obj}));
+                return;
+            }
         }
     }
 
