@@ -1,9 +1,11 @@
 import {BackgroundGenerator} from "./backgroundGenerator.js";
 
 export class Background {
+    // todo: separate class for colors would be nice
     #color;
     #playerColor;
     #platformColor;
+
     #layerTemplates;
     #overscanColumns;
     #generator;

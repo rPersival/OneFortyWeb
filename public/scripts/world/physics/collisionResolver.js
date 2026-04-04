@@ -1,4 +1,4 @@
-import {COLLISION_TYPE} from "../../game/gameObject.js";
+import {COLLISION_TYPE} from "../../game/entities/gameObject.js";
 
 // todo: it depends on the scene which might hurt the architecture in the future
 //  consider doing something with this. it uses only objects from the scene for now
@@ -67,6 +67,6 @@ export class CollisionResolver {
     }
 
     #isSolid(obj) {
-        return obj.gameObjectType === COLLISION_TYPE.SOLID;
+        return obj.collisionType === COLLISION_TYPE.SOLID;
     }
 }

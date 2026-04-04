@@ -1,14 +1,16 @@
 import {Camera} from "./camera.js";
 import {BackgroundFactory} from "./background/backgroundFactory.js";
-import {Player} from "../game/player.js";
+import {Player} from "../game/entities/player.js";
+import {AUDIO_FILES} from "../audio/audioFile.js";
 
 export class Scene {
     #camera;
     #objects = [];
     #background;
     #player;
+    #ambience;
 
-    constructor(player = null, objects = [], background = BackgroundFactory.getDefaultOne()) {
+    constructor(player = null, objects = [], ambience = AUDIO_FILES.MENU_AMBIENCE, background = BackgroundFactory.getDefaultOne()) {
         this.#background = background;
 
         this.#objects = [...objects];
@@ -19,6 +21,7 @@ export class Scene {
         }
 
         this.#camera = new Camera(this.#player);
+        this.#ambience = ambience;
     }
 
     get camera() {
@@ -35,5 +38,9 @@ export class Scene {
 
     get player() {
         return this.#player;
+    }
+
+    get ambience() {
+        return this.#ambience;
     }
 }
