@@ -117,6 +117,12 @@ export class Game {
             case GAME_EVENT_TYPE.PLAYER_MOVE_STOP:
                 this.#audio.stopMoveSound(event.payload.grounded);
                 break;
+            case GAME_EVENT_TYPE.KEY_PICKUP:
+                this.#audio.playKeyPickupSound();
+                break;
+            case GAME_EVENT_TYPE.FADING_BLOCK:
+                this.#audio.playFadingBlockSound();
+                break;
         }
     }
 

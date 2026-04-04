@@ -1,7 +1,7 @@
 import {CollisionResolver} from "./physics/collisionResolver.js";
 import {PhysicsHandler} from "./physics/physicsHandler.js";
 import {FrameEventQueue} from "../game/events/frameEventQueue.js";
-import {GAME_EVENT_TYPE, GAME_EVENT_TYPE as GAME_EVENT, GameEvent} from "../game/events/gameEvent.js";
+import {GAME_EVENT_TYPE, GameEvent} from "../game/events/gameEvent.js";
 
 export class WorldRuntime {
     #currentScene;
@@ -29,19 +29,29 @@ export class WorldRuntime {
         const wasMoving = player.moving;
 
         this.#calculatePlayerPhysics(player, input, deltaTime);
-        this.#pushSoundEvents(player, wasGrounded, wasMoving);
+        this.#pushPlayerSoundEvents(player, wasGrounded, wasMoving);
+        this.#updateSceneObjects(deltaTime);
         this.#moveCamera(player);
     }
 
     #calculatePlayerPhysics(player, input, deltaTime) {
         this.#physicsHandler.updatePlayer(player, input, deltaTime);
+        for (const event of player.collisionState.events ?? []) {
+            this.#frameEvents.push(event);
+        }
     }
 
     #moveCamera(player) {
         this.#currentScene.camera.moveTo(player.posX + player.width / 2, player.posY + player.height / 2);
     }
 
-    #pushSoundEvents(player, wasGrounded, wasMoving) {
+    #updateSceneObjects(deltaTime) {
+        for (const obj of this.#currentScene.objects) {
+            obj.update(deltaTime);
+        }
+    }
+
+    #pushPlayerSoundEvents(player, wasGrounded, wasMoving) {
         const grounded = player.grounded;
         const moving = player.moving;
         const wasRunningOnGround = wasGrounded && wasMoving;

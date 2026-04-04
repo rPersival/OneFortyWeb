@@ -5,6 +5,7 @@ import {Player} from "../game/entities/player.js";
 import {BackgroundFactory} from "./background/backgroundFactory.js";
 import {Key} from "../game/entities/key.js";
 import {AUDIO_FILES} from "../audio/audioFile.js";
+import {FadingBlock} from "../game/entities/fadingBlock.js";
 
 export class SceneFactory {
     static createBlankScene(background = null) {
@@ -22,6 +23,8 @@ export class SceneFactory {
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 380, 200, 101, 101));
 
         objects.push(new Obstacle(1180, 300, 240, 80));
+
+        objects.push(new FadingBlock(2000, 220, 80, 80, 2080, 220));
 
         return new Scene(player, objects, AUDIO_FILES.LEVEL_1_AMBIENCE, background ?? undefined);
     }
@@ -78,6 +81,8 @@ export class SceneFactory {
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 1719.9, -1020, 61, 1130));
 
         objects.push(new Obstacle(1180, 300, 240, 80));
+
+        objects.push(new FadingBlock(2000, 220, 80, 80, 2080, 220));
 
         return new Scene(player, objects, AUDIO_FILES.MENU_AMBIENCE, background ?? undefined);
     }

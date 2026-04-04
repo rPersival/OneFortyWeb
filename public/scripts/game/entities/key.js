@@ -1,8 +1,10 @@
 import {COLLISION_TYPE, GameObject} from "./gameObject.js";
+import {GAME_EVENT_TYPE, GameEvent} from "../events/gameEvent.js";
 
 export class Key extends GameObject {
     #colorTop;
     #colorBottom;
+    #collected = false;
 
     constructor(posX, posY, radius, colorTop, colorBottom) {
         super(COLLISION_TYPE.TRANSPARENT, posX, posY, radius * 2, radius * 2);
@@ -24,5 +26,19 @@ export class Key extends GameObject {
 
     get radius() {
         return this.width / 2;
+    }
+
+    get collected() {
+        return this.#collected;
+    }
+
+    // override
+    onPlayerTouch() {
+        if (this.#collected) {
+            return null;
+        }
+
+        this.#collected = true;
+        return GameEvent.create(GAME_EVENT_TYPE.KEY_PICKUP, {key: this});
     }
 }

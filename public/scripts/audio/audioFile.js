@@ -19,6 +19,16 @@ export const AUDIO_FILES = {
         type: "sfx",
         path: "sounds/sfx/run_stop.wav"
     },
+    KEY_PICKUP: {
+        name: "keyPickup",
+        type: "sfx",
+        path: "sounds/sfx/key_pickup.wav"
+    },
+    FADING_BLOCK: {
+        name: "fadingBlock",
+        type: "sfx",
+        path: "sounds/sfx/swapper.wav"
+    },
 
     MENU_AMBIENCE: {
         name: "menuAmbience",
