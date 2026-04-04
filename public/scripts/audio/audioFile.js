@@ -29,6 +29,16 @@ export const AUDIO_FILES = {
         type: "sfx",
         path: "sounds/sfx/swapper.wav"
     },
+    KEY_HIDE1: {
+        name: "key_hide1",
+        type: "sfx",
+        path: "sounds/sfx/hiding_key1.wav"
+    },
+    KEY_HIDE2: {
+        name: "key_hide2",
+        type: "sfx",
+        path: "sounds/sfx/hiding_key2.wav"
+    },
 
     MENU_AMBIENCE: {
         name: "menuAmbience",

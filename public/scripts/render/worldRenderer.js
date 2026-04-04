@@ -4,6 +4,7 @@ import {CanvasDrawer} from "./canvasDrawer.js";
 import {Key} from "../game/entities/key.js";
 import {FadingBlock} from "../game/entities/fadingBlock.js";
 import {getRgb, rgbToHex} from "../util/stringUtil.js";
+import {Portal} from "../game/entities/portal.js";
 
 export class WorldRenderer {
     #canvasDrawer;
@@ -108,7 +109,13 @@ export class WorldRenderer {
             // player color is intended
             drawer.drawCircle(sceneBackground.playerColor, obj.posX, obj.posY, obj.radius);
             let offset = 3;
-            drawer.drawSplitCircle(obj.posX + offset, obj.posY + offset, obj.radius - offset, obj.colorTop, obj.colorBottom);
+            drawer.drawSplitCircles(obj.posX + offset, obj.posY + offset, obj.radius - offset, obj.colorTop, obj.colorBottom);
+            return;
+        }
+
+        if (obj instanceof Portal) {
+            drawer.drawSplitCircle(obj.posX, obj.posY, obj.radius, sceneBackground.playerColor, 0);
+            drawer.drawCircle(sceneBackground.platformColor, obj.posX + (obj.radius - Key.KEY_RADIUS), obj.posY + 6/5 * obj.radius, Key.KEY_RADIUS);
             return;
         }
 

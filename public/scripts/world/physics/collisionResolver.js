@@ -1,4 +1,5 @@
 import {COLLISION_TYPE} from "../../game/entities/gameObject.js";
+import {Player} from "../../game/entities/player.js";
 
 // todo: it depends on the scene which might hurt the architecture in the future
 //  consider doing something with this. it uses only objects from the scene for now
@@ -48,7 +49,9 @@ export class CollisionResolver {
                 continue;
             }
 
-            this.#collectTouchEvent(collisionState, intersectedObject, touchedObjects);
+            if (gameObject instanceof Player) {
+                this.#collectTouchEvent(collisionState, intersectedObject, touchedObjects, gameObject);
+            }
 
             if (!this.#isSolid(intersectedObject)) {
                 continue;
@@ -78,14 +81,14 @@ export class CollisionResolver {
         return obj.collisionType === COLLISION_TYPE.SOLID;
     }
 
-    #collectTouchEvent(collisionState, intersectedObject, touchedObjects) {
+    #collectTouchEvent(collisionState, intersectedObject, touchedObjects, player) {
         if (touchedObjects.has(intersectedObject)) {
             return;
         }
 
         touchedObjects.add(intersectedObject);
 
-        const event = intersectedObject.onPlayerTouch();
+        const event = intersectedObject.onPlayerTouch(player);
         if (event) {
             collisionState.events.push(event);
         }

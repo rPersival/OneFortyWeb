@@ -5,6 +5,7 @@ import {BackgroundFactory} from "../world/background/backgroundFactory.js";
 import {WorldRuntime} from "../world/worldRuntime.js";
 import {GameAudio} from "../audio/gameAudio.js";
 import {GAME_EVENT_TYPE} from "./events/gameEvent.js";
+import {PhysicsHandler} from "../world/physics/physicsHandler.js";
 
 export class Game {
     #worldRuntime;
@@ -14,6 +15,7 @@ export class Game {
     #lastFrameTime = 0;
     #frameId = null;
     #pHandled = false;
+    #lHandled = false;
 
     #sceneFactories = [];
     #currentScene = 0;
@@ -34,10 +36,11 @@ export class Game {
 
     initScenes() {
         this.#sceneFactories = [
+            () => SceneFactory.createLevelOne(),
             () => SceneFactory.createHomeScene(BackgroundFactory.getDefaultOne()),
-            () => SceneFactory.createTestScene(BackgroundFactory.getDefaultTwo()),
-            () => SceneFactory.createTestScene(BackgroundFactory.getLevelOne()),
-            () => SceneFactory.createTestScene(BackgroundFactory.getLevelTwo()),
+            // () => SceneFactory.createTestScene(BackgroundFactory.getDefaultTwo()),
+            // () => SceneFactory.createTestScene(BackgroundFactory.getLevelOne()),
+            // () => SceneFactory.createTestScene(BackgroundFactory.getLevelTwo()),
         ];
     }
 
@@ -54,9 +57,9 @@ export class Game {
         return this.getCurrentScene();
     }
 
-    #resetCurrentScene() {
+    #resetScene(scene = this.getCurrentScene()) {
         this.#audio.stopPlayerSounds();
-        this.#worldRuntime.switchScene(this.getCurrentScene());
+        this.#worldRuntime.switchScene(scene);
         this.#audio.setMusicTrack(this.#worldRuntime.ambience.name);
         this.#audio.restorePlayerSounds();
     }
@@ -104,13 +107,23 @@ export class Game {
         } else {
             this.#pHandled = false;
         }
+
+        if (this.#input.isDown("KeyL")) {
+            if (!this.#lHandled) {
+                PhysicsHandler.NO_CLIP = !PhysicsHandler.NO_CLIP;
+                PhysicsHandler.GRAVITY = PhysicsHandler.NO_CLIP ? 0 : 900;
+                this.#lHandled = true;
+            }
+        } else {
+            this.#lHandled = false;
+        }
     }
 
     #handleFrameEvents() {
         const events = this.#worldRuntime.drainFrameEvents();
 
         if (events.some((event) => event.type === GAME_EVENT_TYPE.PLAYER_DIED)) {
-            this.#resetCurrentScene();
+            this.#resetScene();
             return;
         }
 
@@ -140,7 +153,13 @@ export class Game {
                 this.#audio.playFadingBlockSound();
                 break;
             case GAME_EVENT_TYPE.PLAYER_DIED:
-                this.#resetCurrentScene();
+                this.#resetScene();
+                break;
+            case GAME_EVENT_TYPE.KEY_HIDE:
+                this.#audio.playHideSound(event.payload.keyMoved);
+                break;
+            case GAME_EVENT_TYPE.NEXT_SCENE:
+                this.#resetScene(this.getNextScene());
                 break;
         }
     }

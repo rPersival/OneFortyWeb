@@ -1,4 +1,5 @@
 import {AudioBus} from "./audioBus.js";
+import {AUDIO_FILES} from "./audioFile.js";
 
 export class GameAudio {
     static MUSIC_BUS = "music";
@@ -24,7 +25,7 @@ export class GameAudio {
     }
 
     playMoveSound() {
-        void this.#audioBus.playLoop("run", {
+        void this.#audioBus.playLoop(AUDIO_FILES.PLAYER_MOVE.name, {
             key: GameAudio.RUN_LOOP_KEY,
             bus: GameAudio.SFX_BUS,
             gain: 0.1,
@@ -34,7 +35,7 @@ export class GameAudio {
     }
 
     playLandSound() {
-        void this.#audioBus.playOneShot("land", {
+        void this.#audioBus.playOneShot(AUDIO_FILES.PLAYER_LAND.name, {
             bus: GameAudio.SFX_BUS,
             gain: 0.15,
             fadeOut: 0.02,
@@ -43,7 +44,7 @@ export class GameAudio {
 
     playJumpSound() {
         this.stopMoveSound(false);
-        void this.#audioBus.playOneShot("jump", {
+        void this.#audioBus.playOneShot(AUDIO_FILES.PLAYER_JUMP.name, {
             bus: GameAudio.SFX_BUS,
             gain: 0.2,
             fadeOut: 0.02,
@@ -51,15 +52,15 @@ export class GameAudio {
     }
 
     playStopMoveSound() {
-        void void this.#audioBus.playOneShot("runStop", {
+        void void this.#audioBus.playOneShot(AUDIO_FILES.PLAYER_STOP_MOVE.name, {
             bus: GameAudio.SFX_BUS,
-            gain: 0.09,
+            gain: 0.12,
             fadeOut: 0.02,
         });
     }
 
     playKeyPickupSound() {
-        void this.#audioBus.playOneShot("keyPickup", {
+        void this.#audioBus.playOneShot(AUDIO_FILES.KEY_PICKUP.name, {
             bus: GameAudio.SFX_BUS,
             gain: 0.2,
             fadeOut: 0.05,
@@ -67,11 +68,27 @@ export class GameAudio {
     }
 
     playFadingBlockSound() {
-        void this.#audioBus.playOneShot("fadingBlock", {
+        void this.#audioBus.playOneShot(AUDIO_FILES.FADING_BLOCK.name, {
             bus: GameAudio.SFX_BUS,
             gain: 0.2,
             fadeOut: 0.05,
         });
+    }
+
+    playHideSound(keyMoved) {
+        if (!keyMoved) {
+            void this.#audioBus.playOneShot(AUDIO_FILES.KEY_HIDE1.name, {
+                bus: GameAudio.SFX_BUS,
+                gain: 0.2,
+                fadeOut: 0.05,
+            });
+        } else {
+            void this.#audioBus.playOneShot(AUDIO_FILES.KEY_HIDE2.name, {
+                bus: GameAudio.SFX_BUS,
+                gain: 0.2,
+                fadeOut: 0.05,
+            });
+        }
     }
 
     stopMoveSound(grounded = false) {

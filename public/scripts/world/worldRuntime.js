@@ -22,7 +22,6 @@ export class WorldRuntime {
         this.#physicsHandler = physicsHandler;
     }
 
-    // todo: should it belong here? maybe move?...
     updatePlayer(deltaTime, input) {
         const player = this.#currentScene.player;
 
@@ -49,7 +48,14 @@ export class WorldRuntime {
 
     #updateSceneObjects(deltaTime) {
         for (const obj of this.#currentScene.objects) {
-            obj.update(deltaTime);
+            // todo: merge
+            obj.updateSmoothMove(deltaTime);
+
+            const event = obj.update(deltaTime);
+
+            if (event) {
+                this.#frameEvents.push(event);
+            }
         }
     }
 

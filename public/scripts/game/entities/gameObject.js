@@ -4,6 +4,7 @@ export class GameObject {
     #posY;
     #width;
     #height;
+    #smoothMove = null;
 
     constructor(collisionType, posX, posY, width, height) {
         this.#collisionType = collisionType;
@@ -14,10 +15,12 @@ export class GameObject {
     }
 
     set posX(value) {
+        this.stopSmoothMove();
         this.#posX = value;
     }
 
     set posY(value) {
+        this.stopSmoothMove();
         this.#posY = value;
     }
 
@@ -65,13 +68,56 @@ export class GameObject {
     }
 
     moveBy(dx, dy) {
-        this.#posX += dx;
-        this.#posY += dy;
+        this.moveTo(this.#posX + dx, this.#posY + dy);
     }
 
     moveTo(x, y) {
+        this.stopSmoothMove();
         this.#posX = x;
         this.#posY = y;
+    }
+
+    moveSmoothlyBy(dx, dy, duration = 0.3) {
+        this.moveSmoothlyTo(this.#posX + dx, this.#posY + dy, duration);
+    }
+
+    moveSmoothlyTo(x, y, duration = 0.3) {
+        if (duration <= 0) {
+            this.moveTo(x, y);
+            return;
+        }
+
+        this.#smoothMove = {
+            startX: this.#posX,
+            startY: this.#posY,
+            targetX: x,
+            targetY: y,
+            duration,
+            elapsed: 0
+        };
+    }
+
+    stopSmoothMove() {
+        this.#smoothMove = null;
+    }
+
+    updateSmoothMove(deltaTime) {
+        if (this.#smoothMove === null) {
+            return;
+        }
+
+        this.#smoothMove.elapsed += deltaTime;
+        const linearProgress = Math.min(this.#smoothMove.elapsed / this.#smoothMove.duration, 1);
+        const easedProgress = linearProgress * linearProgress * (3 - 2 * linearProgress);
+
+        this.#posX = this.#smoothMove.startX + (this.#smoothMove.targetX - this.#smoothMove.startX) * easedProgress;
+        this.#posY = this.#smoothMove.startY + (this.#smoothMove.targetY - this.#smoothMove.startY) * easedProgress;
+
+        if (linearProgress === 1) {
+            this.#posX = this.#smoothMove.targetX;
+            this.#posY = this.#smoothMove.targetY;
+            this.#smoothMove = null;
+        }
     }
 
     onPlayerTouch() {
