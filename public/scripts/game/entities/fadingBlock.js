@@ -10,14 +10,16 @@ export class FadingBlock extends GameObject {
     #fading = false;
     #fadingTime = 1.5;
     #fadingProgress = 0;
+    #callback;
 
-    constructor(posX, posY, width, height, destinationX, destinationY) {
+    constructor(posX, posY, width, height, destinationX, destinationY, callback = null) {
         super(COLLISION_TYPE.SOLID, posX, posY, width, height);
         this.#originalX = posX;
         this.#originalY = posY;
         this.#destinationX = destinationX;
         this.#destinationY = destinationY;
         this.#fading = false;
+        this.#callback = callback;
     }
 
     get fading() {
@@ -48,10 +50,15 @@ export class FadingBlock extends GameObject {
         this.#moved = !this.#moved;
         this.#fading = false;
         this.#fadingProgress = 0;
+
+        if (this.#callback !== null) {
+            return this.#callback();
+        }
+        return null;
     }
 
     // override
-    onPlayerTouch() {
+    onPlayerTouch(player) {
         if (this.#fading) {
             return null;
         }

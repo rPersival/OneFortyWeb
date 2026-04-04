@@ -28,5 +28,7 @@ export const GAME_EVENT_TYPE = {
     PLAYER_MOVE_STOP: "player_move_stop",
     KEY_PICKUP: "key_pickup",
     FADING_BLOCK: "fading_block",
-    PLAYER_DIED: "player_died"
+    PLAYER_DIED: "player_died",
+    KEY_HIDE: "key_hide",
+    NEXT_SCENE: "next_scene"
 };
