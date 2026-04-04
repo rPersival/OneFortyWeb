@@ -1,6 +1,7 @@
-import {Player, RENDER_SHAPE} from "../game/player.js";
-import {Obstacle} from "../game/obstacle.js";
+import {Player, RENDER_SHAPE} from "../game/entities/player.js";
+import {Obstacle} from "../game/entities/obstacle.js";
 import {CanvasDrawer} from "./canvasDrawer.js";
+import {Key} from "../game/entities/key.js";
 
 export class WorldRenderer {
     #canvasDrawer;
@@ -55,7 +56,8 @@ export class WorldRenderer {
         this.#draw((drawer) => {
             switch (player.getRenderShape()) {
                 case RENDER_SHAPE.MOVING:
-                    drawer.drawCircle(playerColor, playerAnchor.x, playerAnchor.y, player.width, player.height);
+                    drawer.drawCircle(playerColor, playerAnchor.x, playerAnchor.y,
+                        Math.min(player.width / 2, player.height / 2));
                     break;
                 case RENDER_SHAPE.IN_AIR:
                     drawer.drawTriangle(playerColor, playerAnchor.x, playerAnchor.y, player.width);
@@ -81,18 +83,28 @@ export class WorldRenderer {
                 }
 
                 // todo: platforms only for now
-                this.drawWorldObject(drawer, obj, scene.background.platformColor);
+                //  also create a class for colors maybe? passing background seems wrong
+                this.drawWorldObject(drawer, obj, scene.background);
             }
         });
     }
 
-    drawWorldObject(drawer, obj, color) {
+    drawWorldObject(drawer, obj, sceneBackground) {
+        // todo: it will probably keep growing, consider a more sophisticated solution
+
         if (obj instanceof Obstacle) {
-            drawer.drawNoiseRect(color, obj.posX, obj.posY, obj.width, obj.height);
+            drawer.drawNoiseRect("#FFFFFF", obj.posX, obj.posY, obj.width, obj.height);
+            return;
+        } else if (obj instanceof Key) {
+            // todo: magic numbers. consider doing something w it
+            // player color is intended
+            drawer.drawCircle(sceneBackground.playerColor, obj.posX, obj.posY, obj.radius);
+            let offset = 3;
+            drawer.drawSplitCircle(obj.posX + offset, obj.posY + offset, obj.radius - offset, obj.colorTop, obj.colorBottom);
             return;
         }
 
-        drawer.drawRect(color, obj.posX, obj.posY, obj.width, obj.height);
+        drawer.drawRect(sceneBackground.platformColor, obj.posX, obj.posY, obj.width, obj.height);
     }
 
     #draw(callback) {

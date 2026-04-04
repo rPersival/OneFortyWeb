@@ -3,11 +3,14 @@ import {COLLISION_TYPE, GameObject} from "./gameObject.js";
 export class Player extends GameObject {
     #speed;
     #velocityY = 0;
-    #moving = false;
     #collisionState = {
         hitSide: false,
         hitBottom: false,
         hitTop: false,
+    };
+    #playerState = {
+        jumped: false,
+        moving: false
     };
 
     constructor(posX, posY, width, height, speed) {
@@ -27,12 +30,12 @@ export class Player extends GameObject {
         this.#collisionState = value;
     }
 
-    set grounded(value) {
-        this.#collisionState.hitBottom = value;
+    set jumped(value) {
+        this.#playerState.jumped = value;
     }
 
     set moving(value) {
-        this.#moving = value;
+        this.#playerState.moving = value;
     }
 
     get velocityY() {
@@ -48,15 +51,19 @@ export class Player extends GameObject {
     }
 
     get moving() {
-        return this.#moving;
+        return this.#playerState.moving;
+    }
+
+    get jumped() {
+        return this.#playerState.jumped;
     }
 
     getRenderShape() {
-        if (!this.#collisionState.hitSide && !this.#collisionState.hitBottom) {
+        if (!this.#collisionState.hitSide && !this.#collisionState.hitBottom || this.#playerState.jumped) {
             return RENDER_SHAPE.IN_AIR;
         }
 
-        if (this.#moving && !this.#collisionState.hitSide) {
+        if (this.#playerState.moving && !this.#collisionState.hitSide) {
             return RENDER_SHAPE.MOVING;
         }
 

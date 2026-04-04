@@ -49,11 +49,24 @@ export class CanvasDrawer {
         this.#ctx.fill();
     }
 
-    drawCircle(color, posX, posY, width, height) {
+    drawCircle(color, posX, posY, radius) {
         this.#ctx.fillStyle = color;
         this.#ctx.beginPath();
-        this.#ctx.arc(posX + width / 2, posY + height / 2,
-            Math.min(width, height) / 2, 0, Math.PI * 2,);
+        this.#ctx.arc(posX + radius, posY + radius, radius, 0, Math.PI * 2);
+        this.#ctx.fill();
+    }
+
+    drawSplitCircle(posX, posY, radius, topColor, bottomColor) {
+        this.#ctx.fillStyle = topColor;
+        this.#ctx.beginPath();
+        this.#ctx.arc(posX + radius, posY + radius, radius, Math.PI, 0);
+        this.#ctx.closePath();
+        this.#ctx.fill();
+
+        this.#ctx.fillStyle = bottomColor;
+        this.#ctx.beginPath();
+        this.#ctx.arc(posX + radius, posY + radius, radius, 0, Math.PI);
+        this.#ctx.closePath();
         this.#ctx.fill();
     }
 

@@ -1,16 +1,17 @@
 export class PhysicsHandler {
-    static GRAVITY = 1400;
-    static JUMP_SPEED = 620;
+    static GRAVITY = 900;
+    static JUMP_SPEED = 470;
 
-    #collisionDriver;
+    #collisionResolver;
     #jumpHeld = false;
 
-    constructor(collisionDriver) {
-        this.#collisionDriver = collisionDriver;
+    constructor(collisionResolver) {
+        this.#collisionResolver = collisionResolver;
     }
 
     updatePlayer(player, input, deltaTime) {
         let moveX = 0;
+        player.jumped = false;
 
         if (input.isDown("ArrowLeft") || input.isDown("KeyA")) {
             moveX -= 1;
@@ -24,15 +25,16 @@ export class PhysicsHandler {
         const jumpDown = input.isDown("ArrowUp") || input.isDown("KeyW") || input.isDown("Space");
         if (jumpDown && !this.#jumpHeld && player.grounded) {
             player.velocityY = -PhysicsHandler.JUMP_SPEED;
-            player.grounded = false;
+            // player.grounded = false;
+            player.jumped = true;
         }
         this.#jumpHeld = jumpDown;
 
-        const velocityX = moveX * player.speed * deltaTime;
+        const dx = moveX * player.speed * deltaTime;
         player.velocityY += PhysicsHandler.GRAVITY * deltaTime;
-        const velocityY = player.velocityY * deltaTime;
+        const dy = player.velocityY * deltaTime;
 
-        const collisionState = this.#collisionDriver.move(velocityX, velocityY, player);
+        const collisionState = this.#collisionResolver.move(dx, dy, player);
         if (collisionState.hitBottom || collisionState.hitTop) {
             player.velocityY = 0;
         }

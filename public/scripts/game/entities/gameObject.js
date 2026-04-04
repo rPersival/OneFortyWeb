@@ -1,12 +1,12 @@
 export class GameObject {
-    #gameObjectType;
+    #collisionType;
     #posX;
     #posY;
     #width;
     #height;
 
-    constructor(gameObjectType, posX, posY, width, height) {
-        this.#gameObjectType = gameObjectType;
+    constructor(collisionType, posX, posY, width, height) {
+        this.#collisionType = collisionType;
         this.#posX = posX;
         this.#posY = posY;
         this.#width = width;
@@ -21,8 +21,8 @@ export class GameObject {
         this.#posY = value;
     }
 
-    get gameObjectType() {
-        return this.#gameObjectType;
+    get collisionType() {
+        return this.#collisionType;
     }
 
     get posX() {
