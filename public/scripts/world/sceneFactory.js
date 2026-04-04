@@ -22,7 +22,7 @@ export class SceneFactory {
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 480, 100, 101, 201));
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 380, 200, 101, 101));
 
-        objects.push(new Obstacle(1180, 300, 240, 80));
+        objects.push(new Obstacle(1180, 299, 240, 80));
 
         objects.push(new FadingBlock(2000, 220, 80, 80, 2080, 220));
 
@@ -80,7 +80,7 @@ export class SceneFactory {
         // wall in-between
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 1719.9, -1020, 61, 1130));
 
-        objects.push(new Obstacle(1180, 300, 240, 80));
+        objects.push(new Obstacle(1180, 299, 200, 80));
 
         objects.push(new FadingBlock(2000, 220, 80, 80, 2080, 220));
 

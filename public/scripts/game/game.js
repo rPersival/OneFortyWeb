@@ -15,7 +15,7 @@ export class Game {
     #frameId = null;
     #pHandled = false;
 
-    #scenes = [];
+    #sceneFactories = [];
     #currentScene = 0;
 
     initialize() {
@@ -33,23 +33,32 @@ export class Game {
     }
 
     initScenes() {
-        this.#scenes.push(SceneFactory.createHomeScene(BackgroundFactory.getDefaultOne()));
-        this.#scenes.push(SceneFactory.createTestScene(BackgroundFactory.getDefaultTwo()));
-        this.#scenes.push(SceneFactory.createTestScene(BackgroundFactory.getLevelOne()));
-        this.#scenes.push(SceneFactory.createTestScene(BackgroundFactory.getLevelTwo()));
+        this.#sceneFactories = [
+            () => SceneFactory.createHomeScene(BackgroundFactory.getDefaultOne()),
+            () => SceneFactory.createTestScene(BackgroundFactory.getDefaultTwo()),
+            () => SceneFactory.createTestScene(BackgroundFactory.getLevelOne()),
+            () => SceneFactory.createTestScene(BackgroundFactory.getLevelTwo()),
+        ];
     }
 
     getCurrentScene() {
-        return this.#scenes[this.#currentScene];
+        return this.#sceneFactories[this.#currentScene]();
     }
 
     getNextScene() {
         this.#currentScene++;
-        if (this.#currentScene === this.#scenes.length) {
+        if (this.#currentScene === this.#sceneFactories.length) {
             this.#currentScene = 0;
         }
 
         return this.getCurrentScene();
+    }
+
+    #resetCurrentScene() {
+        this.#audio.stopPlayerSounds();
+        this.#worldRuntime.switchScene(this.getCurrentScene());
+        this.#audio.setMusicTrack(this.#worldRuntime.ambience.name);
+        this.#audio.restorePlayerSounds();
     }
 
     start() {
@@ -98,7 +107,14 @@ export class Game {
     }
 
     #handleFrameEvents() {
-        for (const event of this.#worldRuntime.drainFrameEvents()) {
+        const events = this.#worldRuntime.drainFrameEvents();
+
+        if (events.some((event) => event.type === GAME_EVENT_TYPE.PLAYER_DIED)) {
+            this.#resetCurrentScene();
+            return;
+        }
+
+        for (const event of events) {
             this.#handleGameEvent(event);
         }
     }
@@ -122,6 +138,9 @@ export class Game {
                 break;
             case GAME_EVENT_TYPE.FADING_BLOCK:
                 this.#audio.playFadingBlockSound();
+                break;
+            case GAME_EVENT_TYPE.PLAYER_DIED:
+                this.#resetCurrentScene();
                 break;
         }
     }
