@@ -7,6 +7,7 @@ export class GameAudio {
     static RUN_LOOP_KEY = "player-run";
     static MUSIC_FADE_SECONDS = 0.3;
     static MOVE_FADE_SECONDS = 0.02;
+    static DEFAULT_SFX_GAIN = 0.7;
 
     #audioBus;
     #musicEnabled = true;
@@ -17,7 +18,7 @@ export class GameAudio {
     }
 
     initialize() {
-        void this.#audioBus.ensureBus(GameAudio.SFX_BUS, {gain: 0.7});
+        void this.#audioBus.ensureBus(GameAudio.SFX_BUS, {gain: GameAudio.DEFAULT_SFX_GAIN});
         void this.#audioBus.ensureBus(GameAudio.MUSIC_BUS, {gain: 0.45});
         // void this.#syncMusicLoop();
     }
@@ -80,6 +81,16 @@ export class GameAudio {
             this.playStopMoveSound();
         }
     }
+
+    stopPlayerSounds() {
+        this.stopMoveSound(false);
+        void this.#audioBus.setBusGain(GameAudio.SFX_BUS, 0, 0.03);
+    }
+
+    restorePlayerSounds() {
+        void this.#audioBus.setBusGain(GameAudio.SFX_BUS, GameAudio.DEFAULT_SFX_GAIN, 0.05);
+    }
+
     get musicEnabled() {
         return this.#musicEnabled;
     }
