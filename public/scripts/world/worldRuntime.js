@@ -10,6 +10,7 @@ import {FrameEventQueue} from "../game/events/frameEventQueue.js";
 import {GAME_EVENT_TYPE, GameEvent} from "../game/events/gameEvent.js";
 import {FadingBlock} from "../game/entities/fadingBlock.js";
 
+// Runs one scene: physics, object updates, camera tracking, and frame event emission.
 export class WorldRuntime {
     #currentScene;
     #collisionResolver;
@@ -35,6 +36,7 @@ export class WorldRuntime {
         const wasGrounded = player.grounded;
         const wasMoving = player.moving;
 
+        // Capture previous movement state first so we can derive audio events after simulation.
         this.#calculatePlayerPhysics(player, input, deltaTime);
         this.#pushPlayerSoundEvents(player, wasGrounded, wasMoving);
         this.#updateSceneObjects(deltaTime);
@@ -44,6 +46,7 @@ export class WorldRuntime {
 
     #calculatePlayerPhysics(player, input, deltaTime) {
         this.#physicsHandler.updatePlayer(player, input, deltaTime);
+        // Collision-triggered interactions are collected during movement and replayed after physics.
         for (const event of player.collisionState.events ?? []) {
             this.#frameEvents.push(event);
         }
@@ -57,6 +60,7 @@ export class WorldRuntime {
         const frameContext = this.#frameContextProvider();
 
         for (const obj of this.#currentScene.objects) {
+            // Non-player objects can animate, move, or enqueue scene/audio events every frame.
             const event = obj.update(deltaTime, frameContext);
 
             if (event) {
@@ -71,6 +75,7 @@ export class WorldRuntime {
         const wasRunningOnGround = wasGrounded && wasMoving;
         const runningOnGround = grounded && moving;
 
+        // These transitions are expressed as events so audio stays decoupled from physics code.
         if (player.jumped) {
             this.#frameEvents.push(new GameEvent(GAME_EVENT_TYPE.PLAYER_JUMP));
         }
@@ -94,6 +99,7 @@ export class WorldRuntime {
                 continue;
             }
 
+            // A fading block becomes lethal while it is actively transitioning.
             if (player.intersects(obj)) {
                 this.#frameEvents.push(new GameEvent(GAME_EVENT_TYPE.PLAYER_DIED, {block: obj}));
                 return;

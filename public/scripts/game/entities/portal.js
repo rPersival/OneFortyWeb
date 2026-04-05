@@ -7,6 +7,7 @@
 import {COLLISION_TYPE, GameObject} from "./gameObject.js";
 import {Trigger, TRIGGERS} from "./trigger.js";
 
+// every portal has a trigger that switches the scene in case player has a key
 export class Portal extends GameObject {
     #trigger;
 

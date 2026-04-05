@@ -18,6 +18,7 @@ import {Levels, LEVELS} from "./levels.js";
 import {Trigger, TRIGGERS} from "../game/entities/trigger.js";
 import {BEATS, Mover} from "../game/entities/mover.js";
 
+// I create level layouts here. It's just a factory that returns a new Scene object.
 export class SceneFactory {
 
     static create(level) {

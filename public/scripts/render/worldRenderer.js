@@ -13,6 +13,7 @@ import {getRgb, invertColor, rgbToHex} from "../util/stringUtil.js";
 import {Portal} from "../game/entities/portal.js";
 import {Trigger} from "../game/entities/trigger.js";
 
+// High-level render class. WorldRenderer -> CanvasDrawer -> Canvas
 export class WorldRenderer {
     #canvasDrawer;
 
@@ -28,6 +29,7 @@ export class WorldRenderer {
     }
 
     drawBackground(scene) {
+        // Background layers are regenerated from viewport size so parallax fills the screen cleanly.
         const layers = scene.background.getLayers(this.#canvasDrawer.width, this.#canvasDrawer.height);
 
         for (const layer of layers) {
@@ -40,6 +42,7 @@ export class WorldRenderer {
         const playerAnchor = this.#getPlayerAnchor(scene.player);
 
         this.#draw((drawer) => {
+            // The player stays anchored on screen, so the background parallax is derived from camera drift.
             const parallaxX = Math.round((playerAnchor.centerX - camera.x) * layer.parallaxX);
             const parallaxY = Math.round((playerAnchor.centerY - camera.y) * layer.parallaxY);
 
@@ -81,8 +84,8 @@ export class WorldRenderer {
         const playerAnchor = this.#getPlayerAnchor(scene.player);
 
         this.#draw((drawer) => {
+            // World-space objects are translated relative to the centered player/camera pair.
             drawer.translate(playerAnchor.centerX - camera.x, playerAnchor.centerY - camera.y);
-            // drawer.scale(camera.zoom);
 
             for (const obj of scene.objects) {
                 if (obj instanceof Player) {
@@ -96,6 +99,7 @@ export class WorldRenderer {
 
     drawWorldObject(drawer, obj, sceneBackground) {
         if (obj instanceof Trigger) {
+            // Triggers are intentionally invisible and only affect gameplay state.
             return;
         }
 
@@ -124,6 +128,7 @@ export class WorldRenderer {
             let fadingProgress = obj.fadingProgress;
             let rgbColor = getRgb(sceneBackground.platformColor);
 
+            // Fade blocks invert toward the background complement to telegraph danger before they move.
             const inverted = {
                 r: 255 - rgbColor.r,
                 g: 255 - rgbColor.g,
@@ -148,6 +153,7 @@ export class WorldRenderer {
     }
 
     #getPlayerAnchor(player) {
+        // Keep the player slightly below center so there is more look-ahead above the jump arc.
         const x = (this.#canvasDrawer.width - player.width) / 2;
         const y = (this.#canvasDrawer.height - player.height) / 2 + this.#canvasDrawer.height * 0.1;
 

@@ -4,6 +4,8 @@
  * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
  * GitHub Profile: https://github.com/rPersival
  */
+
+// basically an entity
 export class GameObject {
     #collisionType;
     #posX;
@@ -67,6 +69,7 @@ export class GameObject {
     }
 
     intersects(other) {
+        // Every entity uses the same AABB overlap test for collision and trigger checks.
         return this.left < other.right &&
             this.right > other.left &&
             this.top < other.bottom &&
@@ -93,6 +96,7 @@ export class GameObject {
             return;
         }
 
+        // Store an interpolation job so derived classes can opt into animation without custom timers.
         this.#smoothMove = {
             startX: this.#posX,
             startY: this.#posY,
@@ -114,6 +118,7 @@ export class GameObject {
 
         this.#smoothMove.elapsed += deltaTime;
         const linearProgress = Math.min(this.#smoothMove.elapsed / this.#smoothMove.duration, 1);
+        // Smoothstep easing makes environmental motion feel less mechanical than plain linear movement.
         const easedProgress = linearProgress * linearProgress * (3 - 2 * linearProgress);
 
         this.#posX = this.#smoothMove.startX + (this.#smoothMove.targetX - this.#smoothMove.startX) * easedProgress;
@@ -131,6 +136,7 @@ export class GameObject {
     }
 
     update(deltaTime) {
+        // Base update only advances queued movement; subclasses layer gameplay behavior on top.
         this.#updateSmoothMove(deltaTime);
     }
 }

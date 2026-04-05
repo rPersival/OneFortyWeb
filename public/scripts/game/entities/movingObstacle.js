@@ -7,6 +7,7 @@
 import {Obstacle} from "./obstacle.js";
 import {linearInterpolation} from "../../util/mathUtil.js";
 
+// obstacle that is sync to the ambience
 export class MovingObstacle extends Obstacle {
     #destinationX;
     #destinationY;

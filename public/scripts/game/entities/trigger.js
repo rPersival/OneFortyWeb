@@ -43,6 +43,8 @@ export const TRIGGERS = {
         };
     }
 };
+
+// non-solid collision box to fire the events on playerTouch.
 export class Trigger extends GameObject {
     #onTrigger;
     #triggered = false;

@@ -7,6 +7,7 @@
 import {COLLISION_TYPE} from "../../game/entities/gameObject.js";
 import {Player} from "../../game/entities/player.js";
 
+// Resolves axis-aligned collisions one axis at a time and gathers touch-trigger events.
 export class CollisionResolver {
     #scene;
 
@@ -27,6 +28,7 @@ export class CollisionResolver {
         };
         const touchedObjects = new Set();
 
+        // Resolve horizontal and vertical movement separately to keep wall and floor responses simple.
         if (moveX !== 0) {
             gameObject.moveBy(moveX, 0);
 
@@ -56,6 +58,7 @@ export class CollisionResolver {
                 this.#collectTouchEvent(collisionState, intersectedObject, touchedObjects, gameObject);
             }
 
+            // Transparent objects can still fire events, but they do not block movement.
             if (!this.#isSolid(intersectedObject)) {
                 continue;
             }
@@ -89,6 +92,7 @@ export class CollisionResolver {
             return;
         }
 
+        // Deduplicate touch events when the same object is hit on both axes in a single frame.
         touchedObjects.add(intersectedObject);
 
         const event = intersectedObject.onPlayerTouch(player);

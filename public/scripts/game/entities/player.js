@@ -6,6 +6,7 @@
  */
 import {COLLISION_TYPE, GameObject} from "./gameObject.js";
 
+// The player stores transient physics and render state on top of the base game object bounds.
 export class Player extends GameObject {
     #speed;
     #velocityY = 0;
@@ -74,6 +75,7 @@ export class Player extends GameObject {
     }
 
     getRenderShape() {
+        // Shape changes provide immediate feedback for grounded, moving, and airborne states.
         if (!this.#collisionState.hitSide && !this.#collisionState.hitBottom || this.#playerState.jumped) {
             return RENDER_SHAPE.IN_AIR;
         }

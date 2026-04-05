@@ -13,6 +13,7 @@ export const LEVELS = {
     LEVEL_FOUR: "level_four",
 }
 
+// Static registry for progression state so scenes and triggers can share the same unlock model.
 export class Levels {
     static #currentLevel;
     static #level_order = Object.values(LEVELS);
@@ -32,6 +33,7 @@ export class Levels {
             throw new Error("Invalid Level")
         }
 
+        // Wrap around so debug cycling can continue past the final defined level.
         this.#currentLevel = this.#level_order[(index + 1) % this.#level_order.length];
         return this.#currentLevel;
     }

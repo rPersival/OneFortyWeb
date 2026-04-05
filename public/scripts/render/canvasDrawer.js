@@ -7,6 +7,7 @@
 import {getRgb} from "../util/stringUtil.js";
 import {Canvas} from "./canvas.js";
 
+// draws shapes and delegates lower-level draw calls to Canvas
 export class CanvasDrawer {
     #canvas;
     #ctx;

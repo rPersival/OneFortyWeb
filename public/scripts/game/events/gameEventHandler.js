@@ -7,6 +7,7 @@
 import {GAME_EVENT_TYPE} from "./gameEvent.js";
 
 
+// Central dispatcher for high-level gameplay events produced during a frame.
 export class GameEventHandler {
     #audio;
     #sceneFlow;
@@ -17,6 +18,7 @@ export class GameEventHandler {
     }
 
     handle(events) {
+        // Death short-circuits the frame so the scene resets before any trailing effects play.
         if (events.some((event) => event.type === GAME_EVENT_TYPE.PLAYER_DIED)) {
             this.#sceneFlow.reset();
             return;
@@ -28,6 +30,7 @@ export class GameEventHandler {
     }
 
     #handleSingle(event) {
+        // Most events map to audio cues; a small subset mutates scene progression.
         switch (event.type) {
             case GAME_EVENT_TYPE.PLAYER_JUMP:
                 this.#audio.playJumpSound();

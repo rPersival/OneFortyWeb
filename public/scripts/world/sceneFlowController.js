@@ -7,6 +7,7 @@
 import {LEVELS, Levels} from "./levels.js";
 import {SceneFactory} from "./sceneFactory.js";
 
+// Bridges gameplay events to level state and scene reconstruction.
 export class SceneFlowController {
     #worldRuntime;
     #audio;
@@ -17,6 +18,7 @@ export class SceneFlowController {
     }
 
     static initializeLevels() {
+        // Start at the hub with only the first playable level unlocked.
         Levels.switch(LEVELS.HOME_LEVEL);
         Levels.unlock(LEVELS.HOME_LEVEL);
         Levels.unlock(LEVELS.LEVEL_ONE);
@@ -37,6 +39,7 @@ export class SceneFlowController {
     }
 
     #apply(level) {
+        // Scene swaps rebuild runtime state and retarget ambience in one place.
         this.#audio.stopPlayerSounds();
         this.#worldRuntime.switchScene(SceneFlowController.createScene(level));
         this.#audio.setAmbience(this.#worldRuntime.ambience);

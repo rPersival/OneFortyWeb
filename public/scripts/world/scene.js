@@ -9,6 +9,7 @@ import {BackgroundFactory} from "./background/backgroundFactory.js";
 import {Player} from "../game/entities/player.js";
 import {AUDIO_FILES} from "../audio/audioFile.js";
 
+// A scene packages the live world state the renderer and runtime both operate on.
 export class Scene {
     #camera;
     #objects = [];
@@ -22,10 +23,12 @@ export class Scene {
         this.#objects = [...objects];
         this.#player = player ?? new Player(850, 190, 30, 30, 400);
 
+        // Treat the player like any other world object so collision and updates can iterate once.
         if (!this.#objects.includes(this.#player)) {
             this.#objects.push(this.#player);
         }
 
+        // Camera always tracks the current scene player.
         this.#camera = new Camera(this.#player);
         this.#ambience = ambience;
     }

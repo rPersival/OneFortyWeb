@@ -13,6 +13,7 @@ import {PhysicsHandler} from "../world/physics/physicsHandler.js";
 import {GameEventHandler} from "./events/gameEventHandler.js";
 import {SceneFlowController} from "../world/sceneFlowController.js";
 
+// Owns the browser-facing game lifecycle: boot, frame loop, and teardown.
 export class Game {
     #worldRuntime;
     #worldRenderer;
@@ -27,16 +28,35 @@ export class Game {
 
     initialize() {
         this.#lastFrameTime = 0;
+        // Reset static level state before constructing a fresh runtime.
         SceneFlowController.initializeLevels();
 
+        // calls factory to create a scene.
+        // scene is responsible for object, camera and player placements
         const startingScene = SceneFlowController.createScene();
+
+        // world runtime handles physics, collisions and movement
         this.#worldRuntime = new WorldRuntime(startingScene);
+
+        // high-level renderer. it uses CanvasDrawer to draw simple shapes and CanvasDrawer uses the low-level Canvas
+        // class which is basically a wrapper of canvas
         this.#worldRenderer = new WorldRenderer();
+
+        // handles pressed keys
         this.#input = new Input();
+
+        // basically handles listeners to the keys
         this.#keyHandler = new KeyHandler(this.#input);
+
+        // high-level audio class. Uses AudioBus which is a higher-level API of a lower-level AudioDriver
         this.#audio = new GameAudio();
+
+        // sceneFlow's task is to connect a level and a scene
         this.#sceneFlow = new SceneFlowController(this.#worldRuntime, this.#audio);
+
+        // handles game events
         this.#eventHandler = new GameEventHandler(this.#audio, this.#sceneFlow);
+        // passing extra context to be able to play layered audio
         this.#worldRuntime.setFrameContextProvider(() => ({
             getAmbienceLayerState: (layerKey) => this.#audio.getAmbienceLayerState(layerKey),
         }));
@@ -49,6 +69,7 @@ export class Game {
         this.#keyHandler.attach();
     }
 
+    // Game.start() basically is the entry point
     start() {
         this.initialize();
         this.#frameId = requestAnimationFrame((time) => this.#onRenderFrame(time));
@@ -69,16 +90,21 @@ export class Game {
     }
 
     #bindControls() {
+        // Debug shortcut to cycle between scenes without reaching the portal.
         this.#keyHandler.bind(["KeyP"], () => {
             this.#sceneFlow.advance();
         });
 
+        // No-clip for testing purposes. Speed-ups the player, disables gravity, allows vertical movement
+        // despite the name it does no actually enable noclip. I have not implemented that yet :(
         this.#keyHandler.bind(["KeyL"], () => {
             PhysicsHandler.NO_CLIP = !PhysicsHandler.NO_CLIP;
             PhysicsHandler.GRAVITY = PhysicsHandler.NO_CLIP ? 0 : PhysicsHandler.DEFAULT_GRAVITY;
         });
     }
 
+    // It's called every frame and one of the most important methods here.
+    // I use deltaSeconds to correctly  compute logic even at slower frame rates
     #onRenderFrame(time) {
         const deltaSeconds = this.#lastFrameTime === 0 ? 0 : Math.min((time - this.#lastFrameTime) / 1000, 0.05);
         this.#lastFrameTime = time;
@@ -89,5 +115,3 @@ export class Game {
         this.#frameId = requestAnimationFrame((nextTime) => this.#onRenderFrame(nextTime));
     }
 }
-
-

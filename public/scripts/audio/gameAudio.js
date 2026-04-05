@@ -7,6 +7,7 @@
 import {AudioBus} from "./audioBus.js";
 import {AUDIO_FILES} from "./audioFile.js";
 
+// Wraps the lower-level audio bus with game-specific cues and layered ambience rules.
 export class GameAudio {
     static MUSIC_BUS = "music";
     static SFX_BUS = "sfx";
@@ -25,6 +26,7 @@ export class GameAudio {
     }
 
     initialize() {
+        // Split music and SFX so scene transitions can duck one without interrupting the other.
         void this.#audioBus.ensureBus(GameAudio.SFX_BUS, {gain: GameAudio.DEFAULT_SFX_GAIN});
         void this.#audioBus.ensureBus(GameAudio.MUSIC_BUS, {gain: GameAudio.DEFAULT_MUSIC_GAIN});
     }
@@ -118,6 +120,7 @@ export class GameAudio {
     }
 
     setAmbience(layers, replace = true) {
+        // Ambience is modeled as named layers so scenes can swap one track without rebuilding all music.
         void this.#syncAmbienceLayers(layers, replace);
     }
 
@@ -132,6 +135,7 @@ export class GameAudio {
             return;
         }
 
+        // Queueing defers the swap until the current one-shot track ends, avoiding abrupt cuts.
         existing.queuedTrackName = trackName;
         existing.queuedGain = gain;
     }
@@ -189,6 +193,7 @@ export class GameAudio {
             return;
         }
 
+        // Ambience tracks are replayed manually so queued replacements happen exactly at track boundaries.
         const instance = await this.#audioBus.playOneShot(record.trackName, {
             bus: GameAudio.MUSIC_BUS,
             gain: record.gain,
@@ -213,6 +218,7 @@ export class GameAudio {
 
             record.instance = null;
 
+            // Promote the queued layer only after the current playback has finished naturally.
             if (record.queuedTrackName) {
                 record.trackName = record.queuedTrackName;
                 record.queuedTrackName = null;

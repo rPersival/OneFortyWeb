@@ -4,6 +4,8 @@
  * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
  * GitHub Profile: https://github.com/rPersival
  */
+
+// handles player movement
 export class PhysicsHandler {
     static DEFAULT_GRAVITY = 900;
     static JUMP_SPEED = 470;
@@ -45,7 +47,6 @@ export class PhysicsHandler {
             const jumpDown = input.isDown("ArrowUp") || input.isDown("KeyW") || input.isDown("Space");
             if (jumpDown && !this.#jumpHeld && player.grounded) {
                 player.velocityY = -PhysicsHandler.JUMP_SPEED;
-                // player.grounded = false;
                 player.jumped = true;
             }
             this.#jumpHeld = jumpDown;

@@ -7,6 +7,7 @@
 import {COLLISION_TYPE, GameObject} from "./gameObject.js";
 import {GAME_EVENT_TYPE, GameEvent} from "../events/gameEvent.js";
 
+// A hazard/platform hybrid that flashes, relocates, and can trigger additional scripted behavior.
 export class FadingBlock extends GameObject {
     #destinationX;
     #destinationY;
@@ -49,6 +50,7 @@ export class FadingBlock extends GameObject {
             return null;
         }
 
+        // The block alternates between two fixed positions after the warning fade completes.
         if (!this.#moved) {
             this.moveTo(this.#destinationX, this.#destinationY);
         } else {
@@ -71,11 +73,10 @@ export class FadingBlock extends GameObject {
             return null;
         }
 
+        // Touching the block arms the delayed teleport and lets the renderer/audio react immediately.
         this.#fading = true;
         this.#fadingProgress = 0;
 
         return GameEvent.create(GAME_EVENT_TYPE.FADING_BLOCK, {block: this});
     }
 }
-
-
