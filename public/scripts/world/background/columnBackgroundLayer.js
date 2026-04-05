@@ -1,6 +1,5 @@
 import {getRandomInt} from "../../util/mathUtil.js";
 
-// todo: both a prototype and an actual object. heavily violates SRP and ISP. resolve later
 export class ColumnBackgroundLayer {
     #color;
     #columns;

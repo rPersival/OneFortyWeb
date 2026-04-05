@@ -1,8 +1,6 @@
 import {COLLISION_TYPE} from "../../game/entities/gameObject.js";
 import {Player} from "../../game/entities/player.js";
 
-// todo: it depends on the scene which might hurt the architecture in the future
-//  consider doing something with this. it uses only objects from the scene for now
 export class CollisionResolver {
     #scene;
 
@@ -15,7 +13,6 @@ export class CollisionResolver {
             throw new Error("CollisionDriver requires a scene");
         }
 
-        // todo: this is VERY inefficient, refactor later
         const collisionState = {
             hitSide: false,
             hitBottom: false,

@@ -1,7 +1,6 @@
 import {Obstacle} from "./obstacle.js";
 import {linearInterpolation} from "../../util/mathUtil.js";
 
-// todo: overengineered this class a bit. maybe simplify
 export class MovingObstacle extends Obstacle {
     #destinationX;
     #destinationY;

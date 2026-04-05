@@ -28,7 +28,7 @@ export class SceneFactory {
     }
 
     static createBlankScene(background = null) {
-        return new Scene(null, [], background ?? undefined);
+        return new Scene(null, [], undefined, background ?? undefined);
     }
 
     static createTestScene(background = null) {

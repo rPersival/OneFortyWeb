@@ -2,7 +2,6 @@ import {offsetRgb} from "../../util/mathUtil.js";
 import {getRgb, rgbToHex} from "../../util/stringUtil.js";
 import {ColumnBackgroundLayer} from "./columnBackgroundLayer.js";
 
-// todo: I don't really like this class. Consider doing something with this later
 export class BackgroundGenerator {
     generate(background, canvasWidth, canvasHeight) {
         const baseColor = getRgb(background.color);

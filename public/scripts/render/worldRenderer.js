@@ -21,9 +21,7 @@ export class WorldRenderer {
         this.drawPlayer(scene);
     }
 
-    // todo: nudge values for the parallax
     drawBackground(scene) {
-        // todo: use cords later
         const layers = scene.background.getLayers(this.#canvasDrawer.width, this.#canvasDrawer.height);
 
         for (const layer of layers) {
@@ -45,7 +43,6 @@ export class WorldRenderer {
             const drawWidth = layer.columnWidth + 1;
 
             for (const columnTop of layer.columns) {
-                // todo: cords
                 drawer.drawRect(layer.color, currentPos, columnTop, drawWidth, this.#canvasDrawer.height + 1000);
                 currentPos += layer.columnWidth;
             }
@@ -86,15 +83,12 @@ export class WorldRenderer {
                     continue;
                 }
 
-                // todo: platforms only for now
-                //  also create a class for colors maybe? passing background seems wrong
                 this.drawWorldObject(drawer, obj, scene.background);
             }
         });
     }
 
     drawWorldObject(drawer, obj, sceneBackground) {
-        // todo: it will probably keep growing, consider a more sophisticated solution
         if (obj instanceof Trigger) {
             return;
         }
@@ -108,8 +102,6 @@ export class WorldRenderer {
             if (obj.collected) {
                 return;
             }
-            // todo: magic numbers. consider doing something w it
-            // player color is intended
             drawer.drawCircle(sceneBackground.playerColor, obj.posX, obj.posY, obj.radius);
             let offset = 3;
             drawer.drawSplitCircles(obj.posX + offset, obj.posY + offset, obj.radius - offset, obj.colorTop, obj.colorBottom);

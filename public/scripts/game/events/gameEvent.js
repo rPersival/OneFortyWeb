@@ -2,7 +2,6 @@ export class GameEvent {
     #type;
     #payload;
 
-    // todo: callbacks but need static GameAudio
     constructor(type, payload = null) {
         this.#type = type;
         this.#payload = payload;

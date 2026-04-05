@@ -13,7 +13,6 @@ export class CanvasDrawer {
 
         this.#ctx = this.#canvas.context;
 
-        // todo: think of a better solution. maybe link it to the original canvas class?
         this.#noiseCanvas = document.createElement("canvas");
         this.#noiseContext = this.#noiseCanvas.getContext("2d", {willReadFrequently: true});
     }
@@ -70,8 +69,6 @@ export class CanvasDrawer {
         this.#ctx.fill();
     }
 
-    // todo: future (if not current) performance bottleneck
-    //  will likely need to pregenerate it whenever i figure that out
     drawNoiseRect(color, posX, posY, width, height) {
         const imageData = this.#noiseContext.createImageData(width, height);
         const byteData = imageData.data;
@@ -105,7 +102,6 @@ export class CanvasDrawer {
         this.#canvas.unmount();
     }
 
-    // todo: probably refactor to use cords instead
     get width() {
         return this.#canvas.width;
     }
