@@ -51,9 +51,6 @@ export class WorldRuntime {
         const frameContext = this.#frameContextProvider();
 
         for (const obj of this.#currentScene.objects) {
-            // todo: merge
-            obj.updateSmoothMove(deltaTime);
-
             const event = obj.update(deltaTime, frameContext);
 
             if (event) {

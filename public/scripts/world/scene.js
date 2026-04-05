@@ -10,7 +10,7 @@ export class Scene {
     #player;
     #ambience;
 
-    constructor(player = null, objects = [], ambience = AUDIO_FILES.MENU_AMBIENCE, background = BackgroundFactory.getDefaultOne()) {
+    constructor(player = null, objects = [], ambience = [{ key: "ambience-main", trackName: AUDIO_FILES.MENU_AMBIENCE.name, gain: 1 }], background = BackgroundFactory.getDefaultOne()) {
         this.#background = background;
 
         this.#objects = [...objects];

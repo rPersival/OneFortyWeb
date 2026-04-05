@@ -34,6 +34,8 @@ export class MovingObstacle extends Obstacle {
     }
 
     update(deltaTime, frameContext = {}) {
+        super.update(deltaTime);
+
         const timelineTime = this.#resolveTimelineTime(deltaTime, frameContext);
         this.#applyTimeline(timelineTime);
         return null;
