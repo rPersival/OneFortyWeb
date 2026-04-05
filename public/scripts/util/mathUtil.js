@@ -13,3 +13,7 @@ export function offsetRgb(rgb, dr, dg, db) {
 
     return newRgb;
 }
+
+export function linearInterpolation(start, end, progress) {
+    return start + (end - start) * progress;
+}

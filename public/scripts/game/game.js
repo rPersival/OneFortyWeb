@@ -31,6 +31,9 @@ export class Game {
         this.#audio = new GameAudio();
         this.#sceneFlow = new SceneFlowController(this.#worldRuntime, this.#audio);
         this.#eventHandler = new GameEventHandler(this.#audio, this.#sceneFlow);
+        this.#worldRuntime.setFrameContextProvider(() => ({
+            getAmbienceLayerState: (layerKey) => this.#audio.getAmbienceLayerState(layerKey),
+        }));
 
         this.#audio.initialize();
         this.#audio.setAmbience(this.#worldRuntime.ambience);

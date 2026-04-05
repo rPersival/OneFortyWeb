@@ -9,6 +9,7 @@ export class WorldRuntime {
     #collisionResolver;
     #physicsHandler;
     #frameEvents = new FrameEventQueue();
+    #frameContextProvider = () => ({});
 
     constructor(scene, collisionResolver = new CollisionResolver(scene),
                 physicsHandler = new PhysicsHandler(collisionResolver)) {
@@ -47,11 +48,13 @@ export class WorldRuntime {
     }
 
     #updateSceneObjects(deltaTime) {
+        const frameContext = this.#frameContextProvider();
+
         for (const obj of this.#currentScene.objects) {
             // todo: merge
             obj.updateSmoothMove(deltaTime);
 
-            const event = obj.update(deltaTime);
+            const event = obj.update(deltaTime, frameContext);
 
             if (event) {
                 this.#frameEvents.push(event);
@@ -105,5 +108,9 @@ export class WorldRuntime {
 
     drainFrameEvents() {
         return this.#frameEvents.drain();
+    }
+
+    setFrameContextProvider(provider) {
+        this.#frameContextProvider = provider ?? (() => ({}));
     }
 }

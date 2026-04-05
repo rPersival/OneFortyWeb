@@ -111,8 +111,8 @@ export class GameAudio {
         this.setAmbience([{ key: GameAudio.MUSIC_LOOP_KEY, trackName }], replace);
     }
 
-    setAmbience(ambience, replace = true) {
-        void this.#syncAmbienceLayers(this.#normalizeAmbience(ambience), replace);
+    setAmbience(layers, replace = true) {
+        void this.#syncAmbienceLayers(layers, replace);
     }
 
     queueAmbienceLayerTrack(layerKey, trackName, gain = null) {
@@ -128,6 +128,21 @@ export class GameAudio {
 
         existing.queuedTrackName = trackName;
         existing.queuedGain = gain;
+    }
+
+    getAmbienceLayerState(layerKey) {
+        const record = this.#ambienceLayers.get(layerKey);
+        if (!record?.instance) {
+            return null;
+        }
+
+        return {
+            key: record.key,
+            trackName: record.trackName,
+            gain: record.gain,
+            playbackTime: record.instance.getPlaybackTime(),
+            durationSeconds: record.instance.durationSeconds,
+        };
     }
 
     destroy() {
@@ -231,27 +246,4 @@ export class GameAudio {
         }
     }
 
-    #normalizeAmbience(ambience) {
-        if (Array.isArray(ambience)) {
-            return ambience.map((layer, index) => this.#normalizeAmbienceLayer(layer, index));
-        }
-
-        return [this.#normalizeAmbienceLayer(ambience, 0)];
-    }
-
-    #normalizeAmbienceLayer(layer, index) {
-        if (layer?.trackName) {
-            return {
-                key: layer.key ?? `${GameAudio.MUSIC_LOOP_KEY}-${index}`,
-                trackName: layer.trackName,
-                gain: layer.gain ?? 1,
-            };
-        }
-
-        return {
-            key: index === 0 ? GameAudio.MUSIC_LOOP_KEY : `${GameAudio.MUSIC_LOOP_KEY}-${index}`,
-            trackName: layer.name,
-            gain: 1,
-        };
-    }
 }
