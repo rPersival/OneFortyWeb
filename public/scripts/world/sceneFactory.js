@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 import {Scene} from "./scene.js";
 import {COLLISION_TYPE, GameObject} from "../game/entities/gameObject.js";
 import {Obstacle} from "../game/entities/obstacle.js";
@@ -383,3 +389,5 @@ export class SceneFactory {
         return new Scene(player, objects, ambience, background ?? undefined);
     }
 }
+
+

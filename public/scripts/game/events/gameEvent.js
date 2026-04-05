@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 export class GameEvent {
     #type;
     #payload;
@@ -33,3 +39,5 @@ export const GAME_EVENT_TYPE = {
     NEXT_SCENE: "next_scene",
     SWITCH_SCENE: "switch_scene"
 };
+
+

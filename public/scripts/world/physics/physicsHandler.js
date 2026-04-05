@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 export class PhysicsHandler {
     static DEFAULT_GRAVITY = 900;
     static JUMP_SPEED = 470;
@@ -65,3 +71,5 @@ export class PhysicsHandler {
         this.#gravity = value;
     }
 }
+
+

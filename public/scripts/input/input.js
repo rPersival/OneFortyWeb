@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 export class Input {
     #pressed = new Set();
     #preventDefaultCodes = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyW", "KeyA", "KeyS", "KeyD", "Space", "KeyP", "KeyL"]);
@@ -81,3 +87,5 @@ export class Input {
         this.#keyUpListeners.delete(listener);
     }
 }
+
+

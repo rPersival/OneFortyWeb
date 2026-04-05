@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 const invisibleCanvasContext = document.createElement("canvas").getContext("2d");
 
 export function getRgb(color) {
@@ -33,3 +39,4 @@ export function invertColor(color, hex = false) {
 
     return inverted;
 }
+

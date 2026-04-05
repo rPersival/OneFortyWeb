@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 export const LEVELS = {
     TEST_LEVEL: "test_level",
     HOME_LEVEL: "home_level",
@@ -38,3 +44,4 @@ export class Levels {
         return this.#unlocked.has(level);
     }
 }
+

@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 import {Camera} from "./camera.js";
 import {BackgroundFactory} from "./background/backgroundFactory.js";
 import {Player} from "../game/entities/player.js";
@@ -44,3 +50,5 @@ export class Scene {
         return this.#ambience;
     }
 }
+
+

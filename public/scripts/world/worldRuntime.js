@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 import {CollisionResolver} from "./physics/collisionResolver.js";
 import {PhysicsHandler} from "./physics/physicsHandler.js";
 import {FrameEventQueue} from "../game/events/frameEventQueue.js";
@@ -111,3 +117,5 @@ export class WorldRuntime {
         this.#frameContextProvider = provider ?? (() => ({}));
     }
 }
+
+

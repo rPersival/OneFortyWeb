@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 export class Camera {
     // constructor(x = 0, y = 0) {
     //     this.x = x;
@@ -19,3 +25,4 @@ export class Camera {
         this.y = y;
     }
 }
+

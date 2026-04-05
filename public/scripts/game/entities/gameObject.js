@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 export class GameObject {
     #collisionType;
     #posX;
@@ -133,3 +139,5 @@ export const COLLISION_TYPE = {
     SOLID: 'solid',
     TRANSPARENT: 'transparent',
 }
+
+

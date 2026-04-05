@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 import {Player, RENDER_SHAPE} from "../game/entities/player.js";
 import {Obstacle} from "../game/entities/obstacle.js";
 import {CanvasDrawer} from "./canvasDrawer.js";
@@ -157,3 +163,5 @@ export class WorldRenderer {
         this.#canvasDrawer.destroy();
     }
 }
+
+

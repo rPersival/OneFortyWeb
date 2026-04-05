@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 const { networkInterfaces } = require('os');
 var message = 'CSC-317 node/express app \n'
          + 'This uses nodeJS, express, and express.static\n'
@@ -16,6 +22,8 @@ app.listen(port, () => {
 });
 
 console.log(message);
+
+
 
 
 

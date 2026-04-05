@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 import {COLLISION_TYPE, GameObject} from "./gameObject.js";
 import {GAME_EVENT_TYPE, GameEvent} from "../events/gameEvent.js";
 
@@ -71,3 +77,5 @@ export class FadingBlock extends GameObject {
         return GameEvent.create(GAME_EVENT_TYPE.FADING_BLOCK, {block: this});
     }
 }
+
+

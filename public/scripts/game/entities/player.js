@@ -1,3 +1,9 @@
+﻿/*
+ * Name: Alex Petrov
+ * Student ID: 924945707
+ * GitHub URL: https://github.com/CSC317-S26/assignment-3-rPersival
+ * GitHub Profile: https://github.com/rPersival
+ */
 import {COLLISION_TYPE, GameObject} from "./gameObject.js";
 
 export class Player extends GameObject {
@@ -85,3 +91,5 @@ export const RENDER_SHAPE = {
     STILL: 'square',
     IN_AIR: 'triangle'
 }
+
+
