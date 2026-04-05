@@ -120,6 +120,14 @@ export class SceneFactory {
 
         // objects.push(new FadingBlock(2000, 220, 80, 80, 2080, 220));
 
+        const portal = new Portal(2000, 220, 80);
+
+        objects.push(portal);
+        objects.push(portal.trigger);
+
+
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 3300, -1020, 5000, 5000));
+
         return new Scene(player, objects, [
             { key: "ambience-main", trackName: AUDIO_FILES.MENU_AMBIENCE.name, gain: 1 }
         ], background ?? undefined);
@@ -189,8 +197,8 @@ export class SceneFactory {
         }));
 
         const portal = new Portal(5700, 250, 80, { beforeSwitch: () => {
-                Levels.unlock(LEVELS.LEVEL_TWO);
-            }});
+            Levels.unlock(LEVELS.LEVEL_TWO);
+        }});
         objects.push(portal);
         objects.push(portal.trigger);
 
@@ -211,19 +219,166 @@ export class SceneFactory {
     static createLevelTwo(background = BackgroundFactory.getLevelTwo()) {
         const objects = [];
         const player = new Player(850, 200, 30, 30, 260);
+        // const player = new Player(3150, 1300, 30, 30, 260);
         const ambience = [
             { key: "ambience-main", trackName: AUDIO_FILES.LEVEL_2_AMBIENCE_1.name, gain: 1 },
             { key: "ambience-mover", trackName: AUDIO_FILES.LEVEL_2_MOVER.name, gain: 0.65 },
         ];
 
+        // left wall
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, -4000, -18000, 4001, 20001));
+
+        // platform
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 0, 300, 1500, 3000));
-        objects.push(new Trigger(1180, 180, 120, 120, TRIGGERS.QUEUE_AMBIENCE_SWAP({
+
+        // platform 2
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 1500, 300, 660, 120));
+
+        // objects.push(Mover.create(1380, 180, 120, 120, 1380, 60, BEATS.BEAT1));
+        objects.push(Mover.create(1620, 180, 120, 120, 1620, 60, BEATS.BEAT1));
+        objects.push(Mover.create(1620, 300, 120, 120, 1620, 420, BEATS.BEAT1));
+
+        // over mover platform 1
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 1620, -500, 120, 560));
+
+        objects.push(Mover.create(1920, 180, 120, 120, 1920, 60, BEATS.BEAT2));
+        objects.push(Mover.create(1920, 300, 120, 120, 1920, 420, BEATS.BEAT2));
+
+        // over mover platform 2
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 1920, -500, 120, 560));
+
+        // platform 3
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 2160, 300, 500, 3000));
+
+        // small platform over mover 1
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 2660, 300, 120, 60));
+
+        objects.push(Mover.create(2660, 360, 120, 120, 2660 + 120, 360, BEATS.BEAT2));
+        objects.push(Mover.create(3020, 360, 120, 120, 3020 - 120, 360, BEATS.BEAT2));
+
+        objects.push(Mover.create(2780, 480, 120, 120, 2780 - 120, 480, BEATS.BEAT1));
+        objects.push(Mover.create(2900, 480, 120, 120, 2900 + 120, 480, BEATS.BEAT1));
+
+        // small platform over mover 2
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 3020, 300, 120, 60));
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 3140, 300, 120, 360));
+
+        // right wall
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 3260, -18000, 600, 18660));
+
+        // small platform under mover 1
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 2660, 600, 120, 6000));
+
+        // small platform under mover 2
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 3020, 600, 120, 60));
+
+        // lower platform
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 2780, 840, 240, 2400));
+
+        // lower platform small over mover 3
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 3020, 840, 120, 60));
+
+        // lower platform small over mover 4
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 3380, 840, 120, 60));
+
+        objects.push(Mover.create(3140, 900, 120, 120, 3140 - 120, 900, BEATS.BEAT2));
+        objects.push(Mover.create(3260, 900, 120, 120, 3260 + 120, 900, BEATS.BEAT2));
+
+        objects.push(Mover.create(3020, 1020, 120, 120, 3020 + 120, 1020, BEATS.BEAT1));
+        objects.push(Mover.create(3380, 1020, 120, 120, 3380 - 120, 1020, BEATS.BEAT1));
+
+        // lower long platform small under mover 3
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 3020, 1140, 120, 2400));
+
+        // platform big 2
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 3140, 1420, 720, 2400));
+
+        // small platform under mover 4
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 3380, 1140, 120, 60));
+
+        objects.push(new Trigger(3140, 1140, 360, 280, TRIGGERS.QUEUE_AMBIENCE_SWAP({
             layer: "ambience-main",
             trackName: AUDIO_FILES.LEVEL_2_AMBIENCE_2.name,
         })));
 
-        objects.push(Mover.create(1380, 180, 120, 120, 1380, 60, BEATS.BEAT1));
-        objects.push(Mover.create(1500, 60, 120, 120, 1500, 180, BEATS.BEAT2));
+        // upper platform
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 3500, 660, 360, 540));
+
+        // platform below movers
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 4100, 1420, 240, 120));
+
+        // platform above movers
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 4100, 660, 240, 540));
+
+        objects.push(Mover.create(4100, 1420, 120, 120, 4100, 1420 + 120, BEATS.BEAT1));
+        objects.push(Mover.create(4100, 1320, 120, 120, 4100, 1320 - 120, BEATS.BEAT1));
+
+        objects.push(Mover.create(4220, 1420, 120, 120, 4220, 1420 + 120, BEATS.BEAT2));
+        objects.push(Mover.create(4220, 1320, 120, 120, 4220, 1320 - 120, BEATS.BEAT2));
+
+        // platform below movers
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 4580, 1420, 240, 120));
+
+        // platform above movers
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 4580, 660, 240, 540));
+
+        objects.push(Mover.create(4580, 1540, 120, 120, 4580 , 1540 - 120, BEATS.BEAT1));
+        objects.push(Mover.create(4580, 1200, 120, 120, 4580, 1200 + 120, BEATS.BEAT1));
+
+        objects.push(Mover.create(4700, 1540, 120, 120, 4700 , 1540 - 120, BEATS.BEAT2));
+        objects.push(Mover.create(4700, 1200, 120, 120, 4700, 1200 + 120, BEATS.BEAT2));
+
+        // platform big 3
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 5060, 1420, 720, 2400));
+
+        // movers section platform
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 5780, 1420, 1180, 120));
+
+        // platform above movers
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 5780, 660, 1180, 540));
+
+        objects.push(Mover.create(5780, 1420, 120, 120, 5780, 1420 + 120, BEATS.BEAT1));
+        objects.push(Mover.create(5780, 1320, 120, 120, 5780, 1320 - 120, BEATS.BEAT1));
+
+        objects.push(Mover.create(5900, 1420, 120, 120, 5900, 1420 + 120, BEATS.BEAT2));
+        objects.push(Mover.create(5900, 1320, 120, 120, 5900, 1320 - 120, BEATS.BEAT2));
+
+        objects.push(Mover.create(6020, 1540, 120, 120, 6020, 1540 - 120, BEATS.BEAT1));
+        objects.push(Mover.create(6020, 1200, 120, 120, 6020, 1200 + 120, BEATS.BEAT1));
+
+        objects.push(Mover.create(6120, 1540, 120, 120, 6120, 1540 - 120, BEATS.BEAT2));
+        objects.push(Mover.create(6120, 1200, 120, 120, 6120, 1200 + 120, BEATS.BEAT2));
+
+        objects.push(Mover.create(6240, 1420, 120, 120, 6240, 1420 + 120, BEATS.BEAT1));
+        objects.push(Mover.create(6240, 1320, 120, 120, 6240, 1320 - 120, BEATS.BEAT1));
+
+        objects.push(Mover.create(6360, 1420, 120, 120, 6360, 1420 + 120, BEATS.BEAT2));
+        objects.push(Mover.create(6360, 1320, 120, 120, 6360, 1320 - 120, BEATS.BEAT2));
+
+        objects.push(Mover.create(6480, 1540, 120, 120, 6480, 1540 - 120, BEATS.BEAT1));
+        objects.push(Mover.create(6480, 1200, 120, 120, 6480, 1200 + 120, BEATS.BEAT1));
+
+        objects.push(Mover.create(6600, 1540, 120, 120, 6600, 1540 - 120, BEATS.BEAT2));
+        objects.push(Mover.create(6600, 1200, 120, 120, 6600, 1200 + 120, BEATS.BEAT2));
+
+        objects.push(Mover.create(6720, 1420, 120, 120, 6720, 1420 + 120, BEATS.BEAT1));
+        objects.push(Mover.create(6720, 1320, 120, 120, 6720, 1320 - 120, BEATS.BEAT1));
+
+        objects.push(Mover.create(6840, 1420, 120, 120, 6840, 1420 + 120, BEATS.BEAT2));
+        objects.push(Mover.create(6840, 1320, 120, 120, 6840, 1320 - 120, BEATS.BEAT2));
+
+        // final platform
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 6960, 1420, 5000, 5000));
+
+        // right wall
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 8000, -18000, 6000, 20001));
+
+        objects.push(new Key(7500, 1350, "white", "white", LEVELS.HOME_LEVEL));
+
+        const portal = new Portal(7800, 1340, 80);
+
+        objects.push(portal);
+        objects.push(portal.trigger);
 
         return new Scene(player, objects, ambience, background ?? undefined);
     }

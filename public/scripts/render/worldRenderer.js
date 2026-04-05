@@ -96,7 +96,6 @@ export class WorldRenderer {
     drawWorldObject(drawer, obj, sceneBackground) {
         // todo: it will probably keep growing, consider a more sophisticated solution
         if (obj instanceof Trigger) {
-            drawer.drawRect(sceneBackground.platformColor, obj.posX, obj.posY, obj.width, obj.height);
             return;
         }
 
