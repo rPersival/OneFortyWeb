@@ -78,7 +78,10 @@ export class AudioDriver {
             }
         }
 
-        return new AudioInstance(this.#context, source, gainNode);
+        return new AudioInstance(this.#context, source, gainNode, {
+            startedAt: now,
+            durationSeconds: buffer.duration / playbackRate,
+        });
     }
 
     async createGainBus(options = {}) {

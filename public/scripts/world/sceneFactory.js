@@ -10,6 +10,7 @@ import {GAME_EVENT_TYPE, GameEvent} from "../game/events/gameEvent.js";
 import {Portal} from "../game/entities/portal.js";
 import {Levels, LEVELS} from "./levels.js";
 import {Trigger, TRIGGERS} from "../game/entities/trigger.js";
+import {BEATS, Mover} from "../game/entities/mover.js";
 
 export class SceneFactory {
 
@@ -44,7 +45,9 @@ export class SceneFactory {
 
         objects.push(new FadingBlock(2000, 220, 80, 80, 2080, 220));
 
-        return new Scene(player, objects, AUDIO_FILES.LEVEL_1_AMBIENCE, background ?? undefined);
+        return new Scene(player, objects, [
+            { key: "ambience-main", trackName: AUDIO_FILES.LEVEL_1_AMBIENCE.name, gain: 1 }
+        ], background ?? undefined);
     }
 
     static createHomeScene(background = BackgroundFactory.getDefaultOne()) {
@@ -117,7 +120,9 @@ export class SceneFactory {
 
         // objects.push(new FadingBlock(2000, 220, 80, 80, 2080, 220));
 
-        return new Scene(player, objects, AUDIO_FILES.MENU_AMBIENCE, background ?? undefined);
+        return new Scene(player, objects, [
+            { key: "ambience-main", trackName: AUDIO_FILES.MENU_AMBIENCE.name, gain: 1 }
+        ], background ?? undefined);
     }
 
     static createLevelOne(background = BackgroundFactory.getLevelOne()) {
@@ -198,7 +203,9 @@ export class SceneFactory {
         // right wall
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 7540, -18000, 6000, 20001));
 
-        return new Scene(player, objects, AUDIO_FILES.LEVEL_1_AMBIENCE, background ?? undefined);
+        return new Scene(player, objects, [
+            { key: "ambience-main", trackName: AUDIO_FILES.LEVEL_1_AMBIENCE.name, gain: 1 }
+        ], background ?? undefined);
     }
 
     static createLevelTwo(background = BackgroundFactory.getLevelTwo()) {
@@ -214,6 +221,9 @@ export class SceneFactory {
             layer: "ambience-main",
             trackName: AUDIO_FILES.LEVEL_2_AMBIENCE_2.name,
         })));
+
+        objects.push(Mover.create(1380, 180, 120, 120, 1380, 60, BEATS.BEAT1));
+        objects.push(Mover.create(1500, 60, 120, 120, 1500, 180, BEATS.BEAT2));
 
         return new Scene(player, objects, ambience, background ?? undefined);
     }

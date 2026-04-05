@@ -3,13 +3,17 @@ export class AudioInstance {
     #source;
     #gainNode;
     #gainValue;
+    #startedAt;
+    #durationSeconds;
     #stopped = false;
 
-    constructor(context, source, gainNode) {
+    constructor(context, source, gainNode, { startedAt = 0, durationSeconds = null } = {}) {
         this.#context = context;
         this.#source = source;
         this.#gainNode = gainNode;
         this.#gainValue = gainNode.gain.value;
+        this.#startedAt = startedAt;
+        this.#durationSeconds = durationSeconds;
     }
 
     stop(delay = 0) {
@@ -62,6 +66,20 @@ export class AudioInstance {
 
     get gainNode() {
         return this.#gainNode;
+    }
+
+    getPlaybackTime() {
+        const elapsed = Math.max(0, this.#context.currentTime - this.#startedAt);
+
+        if (this.#durationSeconds == null) {
+            return elapsed;
+        }
+
+        return Math.min(elapsed, this.#durationSeconds);
+    }
+
+    get durationSeconds() {
+        return this.#durationSeconds;
     }
 
     #holdGain(now) {
