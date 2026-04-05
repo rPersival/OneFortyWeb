@@ -9,9 +9,10 @@ export class GameAudio {
     static MUSIC_FADE_SECONDS = 0.3;
     static MOVE_FADE_SECONDS = 0.02;
     static DEFAULT_SFX_GAIN = 0.7;
+    static DEFAULT_MUSIC_GAIN = 0.45;
 
     #audioBus;
-    #currentMusicTrack = "menuAmbience";
+    #ambienceLayers = new Map();
 
     constructor(audioBus = new AudioBus()) {
         this.#audioBus = audioBus;
@@ -19,7 +20,7 @@ export class GameAudio {
 
     initialize() {
         void this.#audioBus.ensureBus(GameAudio.SFX_BUS, {gain: GameAudio.DEFAULT_SFX_GAIN});
-        void this.#audioBus.ensureBus(GameAudio.MUSIC_BUS, {gain: 0.45});
+        void this.#audioBus.ensureBus(GameAudio.MUSIC_BUS, {gain: GameAudio.DEFAULT_MUSIC_GAIN});
     }
 
     playMoveSound() {
@@ -50,7 +51,7 @@ export class GameAudio {
     }
 
     playStopMoveSound() {
-        void void this.#audioBus.playOneShot(AUDIO_FILES.PLAYER_STOP_MOVE.name, {
+        void this.#audioBus.playOneShot(AUDIO_FILES.PLAYER_STOP_MOVE.name, {
             bus: GameAudio.SFX_BUS,
             gain: 0.12,
             fadeOut: 0.02,
@@ -107,31 +108,150 @@ export class GameAudio {
     }
 
     setMusicTrack(trackName, replace = true) {
-        this.#currentMusicTrack = trackName;
-        void this.#syncMusicLoop(replace);
+        this.setAmbience([{ key: GameAudio.MUSIC_LOOP_KEY, trackName }], replace);
+    }
+
+    setAmbience(ambience, replace = true) {
+        void this.#syncAmbienceLayers(this.#normalizeAmbience(ambience), replace);
+    }
+
+    queueAmbienceLayerTrack(layerKey, trackName, gain = null) {
+        const existing = this.#ambienceLayers.get(layerKey);
+        if (!existing) {
+            void this.#startAmbienceLayer({
+                key: layerKey,
+                trackName,
+                gain: gain ?? 1,
+            });
+            return;
+        }
+
+        existing.queuedTrackName = trackName;
+        existing.queuedGain = gain;
     }
 
     destroy() {
         this.#audioBus.stopLoop(GameAudio.RUN_LOOP_KEY, {fadeOut: 0});
-        this.#audioBus.stopLoop(GameAudio.MUSIC_LOOP_KEY, {fadeOut: 0});
+        this.#stopAllAmbienceLayers(true);
         this.#audioBus.destroy();
     }
 
-    async #syncMusicLoop(replace = true) {
-        await this.#audioBus.ensureBus(GameAudio.MUSIC_BUS, {gain: 0.45});
-        await this.#audioBus.playLoop(this.#currentMusicTrack, {
-            key: GameAudio.MUSIC_LOOP_KEY,
-            bus: GameAudio.MUSIC_BUS,
-            gain: 1,
-            fadeIn: GameAudio.MUSIC_FADE_SECONDS,
-            fadeOut: GameAudio.MUSIC_FADE_SECONDS,
-            ifExists: replace ? "replace" : "ignore",
-        });
+    async #syncAmbienceLayers(layers, replace = true) {
+        await this.#audioBus.ensureBus(GameAudio.MUSIC_BUS, {gain: GameAudio.DEFAULT_MUSIC_GAIN});
+
+        if (replace) {
+            this.#stopAllAmbienceLayers();
+        }
+
+        for (const layer of layers) {
+            await this.#startAmbienceLayer(layer);
+        }
     }
 
-    #stopMusicLoop(immediate = false) {
-        this.#audioBus.stopLoop(GameAudio.MUSIC_LOOP_KEY, {
-            fadeOut: immediate ? 0 : GameAudio.MUSIC_FADE_SECONDS,
+    async #startAmbienceLayer(layer) {
+        const record = {
+            key: layer.key,
+            trackName: layer.trackName,
+            gain: layer.gain ?? 1,
+            queuedTrackName: null,
+            queuedGain: null,
+            instance: null,
+            stopped: false,
+        };
+
+        this.#ambienceLayers.set(record.key, record);
+        await this.#playAmbienceCycle(record);
+    }
+
+    async #playAmbienceCycle(record) {
+        if (record.stopped) {
+            return;
+        }
+
+        const instance = await this.#audioBus.playOneShot(record.trackName, {
+            bus: GameAudio.MUSIC_BUS,
+            gain: record.gain,
+            fadeOut: 0,
         });
+
+        if (!instance) {
+            return;
+        }
+
+        if (record.stopped || this.#ambienceLayers.get(record.key) !== record) {
+            instance.stop(0);
+            return;
+        }
+
+        record.instance = instance;
+
+        instance.source.addEventListener?.("ended", () => {
+            if (record.stopped || this.#ambienceLayers.get(record.key) !== record) {
+                return;
+            }
+
+            record.instance = null;
+
+            if (record.queuedTrackName) {
+                record.trackName = record.queuedTrackName;
+                record.queuedTrackName = null;
+
+                if (record.queuedGain != null) {
+                    record.gain = record.queuedGain;
+                }
+
+                record.queuedGain = null;
+            }
+
+            void this.#playAmbienceCycle(record);
+        }, {once: true});
+    }
+
+    #stopAllAmbienceLayers(immediate = false) {
+        for (const record of this.#ambienceLayers.values()) {
+            this.#stopAmbienceLayer(record, immediate);
+        }
+
+        this.#ambienceLayers.clear();
+    }
+
+    #stopAmbienceLayer(record, immediate = false) {
+        record.stopped = true;
+        record.queuedTrackName = null;
+        record.queuedGain = null;
+
+        if (record.instance) {
+            if (immediate) {
+                record.instance.stop(0);
+            } else {
+                record.instance.stopWithFade(GameAudio.MUSIC_FADE_SECONDS);
+            }
+
+            record.instance = null;
+        }
+    }
+
+    #normalizeAmbience(ambience) {
+        if (Array.isArray(ambience)) {
+            return ambience.map((layer, index) => this.#normalizeAmbienceLayer(layer, index));
+        }
+
+        return [this.#normalizeAmbienceLayer(ambience, 0)];
+    }
+
+    #normalizeAmbienceLayer(layer, index) {
+        if (layer?.trackName) {
+            return {
+                key: layer.key ?? `${GameAudio.MUSIC_LOOP_KEY}-${index}`,
+                trackName: layer.trackName,
+                gain: layer.gain ?? 1,
+            };
+        }
+
+        return {
+            key: index === 0 ? GameAudio.MUSIC_LOOP_KEY : `${GameAudio.MUSIC_LOOP_KEY}-${index}`,
+            trackName: layer.name,
+            gain: 1,
+        };
     }
 }

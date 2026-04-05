@@ -32,8 +32,8 @@ export class Game {
         this.#sceneFlow = new SceneFlowController(this.#worldRuntime, this.#audio);
         this.#eventHandler = new GameEventHandler(this.#audio, this.#sceneFlow);
 
-        this.#audio.setMusicTrack(this.#worldRuntime.ambience.name);
         this.#audio.initialize();
+        this.#audio.setAmbience(this.#worldRuntime.ambience);
         this.#bindControls();
 
         this.#input.attach();

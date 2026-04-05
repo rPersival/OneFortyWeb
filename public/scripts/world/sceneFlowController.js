@@ -32,7 +32,7 @@ export class SceneFlowController {
     #apply(level) {
         this.#audio.stopPlayerSounds();
         this.#worldRuntime.switchScene(SceneFlowController.createScene(level));
-        this.#audio.setMusicTrack(this.#worldRuntime.ambience.name);
+        this.#audio.setAmbience(this.#worldRuntime.ambience);
         this.#audio.restorePlayerSounds();
     }
 }
