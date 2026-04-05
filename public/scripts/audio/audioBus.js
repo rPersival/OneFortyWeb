@@ -32,16 +32,11 @@ export class AudioBus {
         const playbackRate = options.playbackRate ?? 1;
         const fadeIn = options.fadeIn ?? 0;
         const stopFadeOut = options.fadeOut ?? AudioBus.DEFAULT_FADE;
-        const ifExists = options.ifExists ?? "ignore"; // todo: implement later
         const destination = await this.#getDestination(options.bus);
 
         const existingId = this.#loopIdsByKey.get(key);
         if (existingId != null) {
-            if (ifExists === "ignore") {
-                return existingId;
-            }
-
-            this.stopLoop(key, {fadeOut: stopFadeOut});
+            return existingId;
         }
 
         const instance = await this.#driver.play(name, {
@@ -63,12 +58,9 @@ export class AudioBus {
         const record = {
             id,
             key,
-            name,
             instance,
             gain,
-            playbackRate,
             fadeOut: stopFadeOut,
-            startedAt: performance.now(),
         };
 
         this.#loopsById.set(id, record);

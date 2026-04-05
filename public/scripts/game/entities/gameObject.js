@@ -101,7 +101,7 @@ export class GameObject {
         this.#smoothMove = null;
     }
 
-    updateSmoothMove(deltaTime) {
+    #updateSmoothMove(deltaTime) {
         if (this.#smoothMove === null) {
             return;
         }
@@ -125,6 +125,7 @@ export class GameObject {
     }
 
     update(deltaTime) {
+        this.#updateSmoothMove(deltaTime);
     }
 }
 

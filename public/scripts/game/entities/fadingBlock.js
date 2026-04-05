@@ -31,14 +31,16 @@ export class FadingBlock extends GameObject {
     }
 
     update(deltaTime) {
+        super.update(deltaTime);
+
         if (!this.#fading) {
-            return;
+            return null;
         }
 
         this.#fadingProgress += deltaTime / this.#fadingTime;
 
         if (this.#fadingProgress < 1) {
-            return;
+            return null;
         }
 
         if (!this.#moved) {
@@ -58,7 +60,7 @@ export class FadingBlock extends GameObject {
     }
 
     // override
-    onPlayerTouch(player) {
+    onPlayerTouch() {
         if (this.#fading) {
             return null;
         }
