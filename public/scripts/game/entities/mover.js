@@ -3,12 +3,12 @@ import {MovingObstacle} from "./movingObstacle.js";
 export const BEATS = {
     BEAT1: {
         offset: 0.215,
-        duration: 0.125,
+        duration: 0.1,
         delay: 1.588
     },
     BEAT2: {
         offset: 0.535,
-        duration: 0.125,
+        duration: 0.1,
         delay: 1.588
     }
 }

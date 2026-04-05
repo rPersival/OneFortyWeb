@@ -48,10 +48,6 @@ export class Game {
         this.#frameId = requestAnimationFrame((time) => this.#onRenderFrame(time));
     }
 
-    setMusicTrack(trackName) {
-        this.#audio?.setMusicTrack(trackName);
-    }
-
     stop() {
         if (this.#frameId !== null) {
             cancelAnimationFrame(this.#frameId);

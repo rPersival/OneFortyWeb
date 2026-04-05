@@ -21,6 +21,7 @@ export class SceneFlowController {
     }
 
     reset(level = Levels.getCurrent()) {
+        Levels.switch(level);
         this.#apply(level);
     }
 
