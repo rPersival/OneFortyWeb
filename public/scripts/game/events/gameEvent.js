@@ -30,6 +30,7 @@ export const GAME_EVENT_TYPE = {
     FADING_BLOCK: "fading_block",
     PLAYER_DIED: "player_died",
     KEY_HIDE: "key_hide",
+    QUEUE_AMBIENCE_SWAP: "queue_ambience_swap",
     NEXT_SCENE: "next_scene",
     SWITCH_SCENE: "switch_scene"
 };

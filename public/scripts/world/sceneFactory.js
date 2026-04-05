@@ -204,9 +204,17 @@ export class SceneFactory {
     static createLevelTwo(background = BackgroundFactory.getLevelTwo()) {
         const objects = [];
         const player = new Player(850, 200, 30, 30, 260);
+        const ambience = [
+            { key: "ambience-main", trackName: AUDIO_FILES.LEVEL_2_AMBIENCE_1.name, gain: 1 },
+            { key: "ambience-mover", trackName: AUDIO_FILES.LEVEL_2_MOVER.name, gain: 0.65 },
+        ];
 
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 0, 300, 1500, 3000));
+        objects.push(new Trigger(1180, 180, 120, 120, TRIGGERS.QUEUE_AMBIENCE_SWAP({
+            layer: "ambience-main",
+            trackName: AUDIO_FILES.LEVEL_2_AMBIENCE_2.name,
+        })));
 
-        return new Scene(player, objects, AUDIO_FILES.LEVEL_2_AMBIENCE_1, background ?? undefined);
+        return new Scene(player, objects, ambience, background ?? undefined);
     }
 }

@@ -23,6 +23,18 @@ export const TRIGGERS = {
 
             return event;
         };
+    },
+    QUEUE_AMBIENCE_SWAP: ({ layer, trackName, gain } = {}) => {
+        return () => {
+            if (!layer || !trackName) {
+                return { canceled: true };
+            }
+
+            return GameEvent.create(
+                GAME_EVENT_TYPE.QUEUE_AMBIENCE_SWAP,
+                { layer, trackName, gain }
+            );
+        };
     }
 };
 export class Trigger extends GameObject {

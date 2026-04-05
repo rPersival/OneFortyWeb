@@ -44,6 +44,13 @@ export class GameEventHandler {
             case GAME_EVENT_TYPE.KEY_HIDE:
                 this.#audio.playHideSound(event.payload.keyMoved);
                 break;
+            case GAME_EVENT_TYPE.QUEUE_AMBIENCE_SWAP:
+                this.#audio.queueAmbienceLayerTrack(
+                    event.payload.layer,
+                    event.payload.trackName,
+                    event.payload.gain
+                );
+                break;
             case GAME_EVENT_TYPE.SWITCH_SCENE:
                 this.#sceneFlow.reset(event.payload.level);
                 break;
