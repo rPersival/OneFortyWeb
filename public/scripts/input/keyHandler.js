@@ -1,25 +1,49 @@
 import {Input} from "./input.js";
 
-// todo: might need later in another form
-// todo: remove
 export class KeyHandler {
-    #keyMap = new Map();
-    #input = new Input();
+    #bindings = new Map();
+    #input;
+    #attached = false;
 
-    constructor() {
-        this.startListening();
+    constructor(input = new Input()) {
+        this.#input = input;
     }
 
-    handleKeyDown(keys, callback) {
-        keys.forEach((key) => { this.#keyMap.set(key, callback); });
+    bind(keys, callback) {
+        for (const key of keys) {
+            this.#bindings.set(key, callback);
+        }
     }
 
-    startListening() {
-        this.#input.attach();
+    unbind(keys) {
+        for (const key of keys) {
+            this.#bindings.delete(key);
+        }
     }
 
-    stopListening() {
-        this.#keyMap.clear();
-        this.#input.detach();
+    attach() {
+        if (this.#attached) {
+            return;
+        }
+
+        this.#input.addKeyDownListener(this.#onKeyDown);
+        this.#attached = true;
+    }
+
+    detach() {
+        if (!this.#attached) {
+            return;
+        }
+
+        this.#input.removeKeyDownListener(this.#onKeyDown);
+        this.#attached = false;
+    }
+
+    clear() {
+        this.#bindings.clear();
+    }
+
+    #onKeyDown = (event) => {
+        this.#bindings.get(event.code)?.(event);
     }
 }

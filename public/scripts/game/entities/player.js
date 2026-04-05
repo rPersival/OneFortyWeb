@@ -12,7 +12,7 @@ export class Player extends GameObject {
         jumped: false,
         moving: false
     };
-    #hasKey;
+    #key;
 
     constructor(posX, posY, width, height, speed) {
         super(COLLISION_TYPE.SOLID, posX, posY, width, height);
@@ -39,8 +39,8 @@ export class Player extends GameObject {
         this.#playerState.moving = value;
     }
 
-    set hasKey(value) {
-        this.#hasKey = value;
+    set key(value) {
+        this.#key = value;
     }
 
     get velocityY() {
@@ -63,8 +63,8 @@ export class Player extends GameObject {
         return this.#playerState.jumped;
     }
 
-    get hasKey() {
-        return this.#hasKey;
+    get key() {
+        return this.#key;
     }
 
     getRenderShape() {

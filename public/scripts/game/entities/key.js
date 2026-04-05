@@ -6,8 +6,9 @@ export class Key extends GameObject {
     #colorTop;
     #colorBottom;
     #collected = false;
+    #targetLevel;
 
-    constructor(posX, posY, colorTop, colorBottom) {
+    constructor(posX, posY, colorTop, colorBottom, targetLevel) {
         super(COLLISION_TYPE.TRANSPARENT, posX, posY, Key.KEY_RADIUS * 2, Key.KEY_RADIUS * 2);
         // ^^^ this is an architectural violation right here,
         //  but it's not that bad in this case and I think rewriting the whole will be too much.
@@ -15,6 +16,11 @@ export class Key extends GameObject {
 
         this.#colorTop = colorTop;
         this.#colorBottom = colorBottom;
+        this.#targetLevel = targetLevel;
+    }
+
+    set collected(value) {
+        this.#collected = value;
     }
 
     get colorTop() {
@@ -33,14 +39,22 @@ export class Key extends GameObject {
         return this.#collected;
     }
 
+    get targetLevel() {
+        return this.#targetLevel;
+    }
+
     // override
     onPlayerTouch(player) {
         if (this.#collected) {
             return null;
         }
 
+        if (player.key) {
+            player.key.collected = false;
+        }
+
         this.#collected = true;
-        player.hasKey = true;
-        return GameEvent.create(GAME_EVENT_TYPE.KEY_PICKUP, {key: this});
+        player.key = this;
+        return GameEvent.create(GAME_EVENT_TYPE.KEY_PICKUP);
     }
 }
