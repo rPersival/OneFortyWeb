@@ -1,9 +1,9 @@
 export class PhysicsHandler {
-    static GRAVITY = 900;
-    // static GRAVITY = 0;
+    static DEFAULT_GRAVITY = 900;
     static JUMP_SPEED = 470;
     static NO_CLIP = false;
 
+    #gravity = PhysicsHandler.DEFAULT_GRAVITY;
     #collisionResolver;
     #jumpHeld = false;
 
@@ -44,7 +44,7 @@ export class PhysicsHandler {
             }
             this.#jumpHeld = jumpDown;
 
-            player.velocityY += PhysicsHandler.GRAVITY * deltaTime;
+            player.velocityY += this.#gravity * deltaTime;
             dy = player.velocityY * deltaTime;
         } else {
             moveX *= 10;
@@ -59,5 +59,9 @@ export class PhysicsHandler {
             player.velocityY = 0;
         }
         player.collisionState = collisionState;
+    }
+
+    set gravity(value) {
+        this.#gravity = value;
     }
 }

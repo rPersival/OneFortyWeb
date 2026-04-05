@@ -50,5 +50,23 @@ export const AUDIO_FILES = {
         name: "l1Ambience",
         type: "music",
         path: "sounds/music/ambience/level1-ambience.wav"
+    },
+
+    LEVEL_2_AMBIENCE_1: {
+        name: "l2Ambience1",
+        type: "music",
+        path: "sounds/music/ambience/level2-ambience1.wav"
+    },
+
+    LEVEL_2_AMBIENCE_2: {
+        name: "l2Ambience2",
+        type: "music",
+        path: "sounds/music/ambience/level2-ambience2.wav"
+    },
+
+    LEVEL_2_MOVER: {
+        name: "mover",
+        type: "music",
+        path: "sounds/music/ambience/mover.wav"
     }
 }

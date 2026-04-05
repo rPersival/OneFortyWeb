@@ -3,8 +3,9 @@ import {Obstacle} from "../game/entities/obstacle.js";
 import {CanvasDrawer} from "./canvasDrawer.js";
 import {Key} from "../game/entities/key.js";
 import {FadingBlock} from "../game/entities/fadingBlock.js";
-import {getRgb, rgbToHex} from "../util/stringUtil.js";
+import {getRgb, invertColor, rgbToHex} from "../util/stringUtil.js";
 import {Portal} from "../game/entities/portal.js";
+import {Trigger} from "../game/entities/trigger.js";
 
 export class WorldRenderer {
     #canvasDrawer;
@@ -94,8 +95,8 @@ export class WorldRenderer {
 
     drawWorldObject(drawer, obj, sceneBackground) {
         // todo: it will probably keep growing, consider a more sophisticated solution
-        if (obj instanceof Key && obj.collected) {
-            // technically it does not remove the object from the list and it's bad
+        if (obj instanceof Trigger) {
+            drawer.drawRect(sceneBackground.platformColor, obj.posX, obj.posY, obj.width, obj.height);
             return;
         }
 
@@ -105,6 +106,9 @@ export class WorldRenderer {
         }
 
         if (obj instanceof Key) {
+            if (obj.collected) {
+                return;
+            }
             // todo: magic numbers. consider doing something w it
             // player color is intended
             drawer.drawCircle(sceneBackground.playerColor, obj.posX, obj.posY, obj.radius);
@@ -115,7 +119,7 @@ export class WorldRenderer {
 
         if (obj instanceof Portal) {
             drawer.drawSplitCircle(obj.posX, obj.posY, obj.radius, sceneBackground.playerColor, 0);
-            drawer.drawCircle(sceneBackground.platformColor, obj.posX + (obj.radius - Key.KEY_RADIUS), obj.posY + 6/5 * obj.radius, Key.KEY_RADIUS);
+            drawer.drawCircle(invertColor(sceneBackground.playerColor, true), obj.posX + (obj.radius - Key.KEY_RADIUS), obj.posY + 6/5 * obj.radius, Key.KEY_RADIUS);
             return;
         }
 

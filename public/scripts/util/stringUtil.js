@@ -17,3 +17,19 @@ export function rgbToHex(rgb) {
     const toHex = (n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, "0");
     return `#${toHex(rgb.r)}${toHex(rgb.g)}${toHex(rgb.b)}`;
 }
+
+export function invertColor(color, hex = false) {
+    let rgbColor = getRgb(color);
+
+    const inverted = {
+        r: 255 - rgbColor.r,
+        g: 255 - rgbColor.g,
+        b: 255 - rgbColor.b
+    };
+
+    if (hex) {
+        return rgbToHex(inverted);
+    }
+
+    return inverted;
+}

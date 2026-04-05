@@ -11,7 +11,6 @@ export class GameAudio {
     static DEFAULT_SFX_GAIN = 0.7;
 
     #audioBus;
-    #musicEnabled = true;
     #currentMusicTrack = "menuAmbience";
 
     constructor(audioBus = new AudioBus()) {
@@ -21,7 +20,6 @@ export class GameAudio {
     initialize() {
         void this.#audioBus.ensureBus(GameAudio.SFX_BUS, {gain: GameAudio.DEFAULT_SFX_GAIN});
         void this.#audioBus.ensureBus(GameAudio.MUSIC_BUS, {gain: 0.45});
-        // void this.#syncMusicLoop();
     }
 
     playMoveSound() {
@@ -108,24 +106,6 @@ export class GameAudio {
         void this.#audioBus.setBusGain(GameAudio.SFX_BUS, GameAudio.DEFAULT_SFX_GAIN, 0.05);
     }
 
-    get musicEnabled() {
-        return this.#musicEnabled;
-    }
-
-    get currentMusicTrack() {
-        return this.#currentMusicTrack;
-    }
-
-    setMusicEnabled(enabled) {
-        this.#musicEnabled = Boolean(enabled);
-        void this.#syncMusicLoop();
-    }
-
-    toggleMusic() {
-        this.setMusicEnabled(!this.#musicEnabled);
-        return this.#musicEnabled;
-    }
-
     setMusicTrack(trackName, replace = true) {
         this.#currentMusicTrack = trackName;
         void this.#syncMusicLoop(replace);
@@ -138,11 +118,6 @@ export class GameAudio {
     }
 
     async #syncMusicLoop(replace = true) {
-        if (!this.#musicEnabled) {
-            this.#stopMusicLoop();
-            return;
-        }
-
         await this.#audioBus.ensureBus(GameAudio.MUSIC_BUS, {gain: 0.45});
         await this.#audioBus.playLoop(this.#currentMusicTrack, {
             key: GameAudio.MUSIC_LOOP_KEY,

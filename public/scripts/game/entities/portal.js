@@ -1,20 +1,22 @@
 import {COLLISION_TYPE, GameObject} from "./gameObject.js";
-import {GAME_EVENT_TYPE, GameEvent} from "../events/gameEvent.js";
+import {Trigger, TRIGGERS} from "./trigger.js";
 
 export class Portal extends GameObject {
-    constructor(posX, posY, radius) {
+    #trigger;
+
+    constructor(posX, posY, radius, { beforeSwitch, afterSwitch } = {}) {
         super(COLLISION_TYPE.TRANSPARENT, posX, posY, radius * 2, radius * 2);
+        this.#trigger = new Trigger(posX + 3/4 * radius, posY + radius / 2, this.radius / 2, this.radius / 2, TRIGGERS.SWITCH_SCENE({
+            beforeSwitch: beforeSwitch,
+            afterSwitch: afterSwitch
+        }));
     }
 
     get radius() {
         return this.width / 2;
     }
 
-    onPlayerTouch(player) {
-        if (!player.hasKey) {
-            return null;
-        }
-
-        return GameEvent.create(GAME_EVENT_TYPE.NEXT_SCENE);
+    get trigger() {
+        return this.#trigger;
     }
 }

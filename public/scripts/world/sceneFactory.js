@@ -8,8 +8,24 @@ import {AUDIO_FILES} from "../audio/audioFile.js";
 import {FadingBlock} from "../game/entities/fadingBlock.js";
 import {GAME_EVENT_TYPE, GameEvent} from "../game/events/gameEvent.js";
 import {Portal} from "../game/entities/portal.js";
+import {Levels, LEVELS} from "./levels.js";
+import {Trigger, TRIGGERS} from "../game/entities/trigger.js";
 
 export class SceneFactory {
+
+    static create(level) {
+        switch (level) {
+            case LEVELS.HOME_LEVEL:
+                return this.createHomeScene();
+            case LEVELS.LEVEL_ONE:
+                return this.createLevelOne();
+            case LEVELS.LEVEL_TWO:
+                return this.createLevelTwo();
+            case LEVELS.TEST_LEVEL:
+                return this.createTestScene();
+        }
+    }
+
     static createBlankScene(background = null) {
         return new Scene(null, [], background ?? undefined);
     }
@@ -34,6 +50,12 @@ export class SceneFactory {
     static createHomeScene(background = BackgroundFactory.getDefaultOne()) {
         const objects = [];
         const player = new Player(850, 200, 30, 30, 260);
+        const keys = [
+            new Key(1330 - Key.KEY_RADIUS, 80, "#003B0E", "#FF96B6", LEVELS.LEVEL_ONE),
+            new Key(1450 - Key.KEY_RADIUS, 20, "#13005F", "#00BF5B", LEVELS.LEVEL_TWO),
+            new Key(1570 - Key.KEY_RADIUS, -40, "#000B8F", "#A67A21", LEVELS.LEVEL_THREE),
+            new Key(1690 - Key.KEY_RADIUS, -100, "#A05513", "#67B7FC", LEVELS.LEVEL_FOUR)
+        ];
 
         // platform
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 0, 300, 10000, 3000));
@@ -49,7 +71,7 @@ export class SceneFactory {
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 1299.9, -1080, 61, 1130));
 
         // first key
-        objects.push(new Key(1330 - Key.KEY_RADIUS, 150, "#003B0E", "#FF96B6"));
+        objects.push(keys[0]);
 
         // wall in-between
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 1359.9, -1020, 61, 1130));
@@ -58,7 +80,7 @@ export class SceneFactory {
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 1419.9, -1140, 61, 1130));
 
         // second key
-        objects.push(new Key(1450 - Key.KEY_RADIUS, 20, "#13005F", "#00BF5B"));
+        objects.push(keys[1]);
 
         // wall in-between
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 1479.9, -1020, 61, 1130));
@@ -67,7 +89,7 @@ export class SceneFactory {
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 1539.9, -1200, 61, 1130));
 
         // third key
-        objects.push(new Key(1570 - Key.KEY_RADIUS, -40, "#000B8F", "#A67A21"));
+        objects.push(keys[2]);
 
         // wall in-between
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 1599.9, -1020, 61, 1130));
@@ -76,10 +98,20 @@ export class SceneFactory {
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 1659.9, -1260, 61, 1130));
 
         // fourth key
-        objects.push(new Key(1690 - Key.KEY_RADIUS, -100, "#A05513", "#67B7FC"));
+        objects.push(keys[3]);
 
         // wall in-between
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 1719.9, -1020, 61, 1130));
+
+        // trigger key
+
+        objects.push(new Trigger(1100, 110, 100, 190, () => {
+            for (const key of keys) {
+                if (Levels.isUnlocked(key.targetLevel)) {
+                    key.moveSmoothlyTo(key.posX, 150, 1);
+                }
+            }
+        }));
 
         // objects.push(new Obstacle(1180, 299, 200, 80));
 
@@ -139,7 +171,7 @@ export class SceneFactory {
 
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 4540, 330, 3000, 3000));
 
-        const key = new Key(5035 - Key.KEY_RADIUS, 175, "#A05513", "#67B7FC");
+        const key = new Key(5035 - Key.KEY_RADIUS, 175, "#A05513", "#67B7FC", LEVELS.HOME_LEVEL);
         // section D
         objects.push(key);
 
@@ -151,11 +183,30 @@ export class SceneFactory {
             return event;
         }));
 
-        objects.push(new Portal(5700, 250, 80));
+        const portal = new Portal(5700, 250, 80, { beforeSwitch: () => {
+                Levels.unlock(LEVELS.LEVEL_TWO);
+            }});
+        objects.push(portal);
+        objects.push(portal.trigger);
+
+        // objects.push(new Trigger(5760, 290, 40, 40, TRIGGERS.SWITCH_SCENE({
+        //     beforeSwitch: () => {
+        //         Levels.unlock(LEVELS.LEVEL_TWO);
+        //     }
+        // })));
 
         // right wall
         objects.push(new GameObject(COLLISION_TYPE.SOLID, 7540, -18000, 6000, 20001));
 
         return new Scene(player, objects, AUDIO_FILES.LEVEL_1_AMBIENCE, background ?? undefined);
+    }
+
+    static createLevelTwo(background = BackgroundFactory.getLevelTwo()) {
+        const objects = [];
+        const player = new Player(850, 200, 30, 30, 260);
+
+        objects.push(new GameObject(COLLISION_TYPE.SOLID, 0, 300, 1500, 3000));
+
+        return new Scene(player, objects, AUDIO_FILES.LEVEL_2_AMBIENCE_1, background ?? undefined);
     }
 }
